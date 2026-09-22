@@ -6,6 +6,7 @@ import { getContent } from "@/lib/content";
 import { SiteShell } from "@/components/layout/site-shell";
 import { CtaSection } from "@/components/sections/cta-section";
 import { JsonLd } from "@/lib/seo";
+import { siteUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Saç Ekim Uzmanı Halil Çetin Kimdir? | Uzman Biyografisi",
@@ -38,8 +39,8 @@ export default async function HalilCetinPage(props: { params: Promise<{ lang: st
             "@type": "MedicalClinic",
             name: "Halil Çetin Hair Transplant"
           },
-          url: "https://halilcetin.com/halil-cetin-kimdir",
-          image: "https://halilcetin.com/sac-ekim-uzmani-halil-cetin-portre.jpg",
+          url: `${siteUrl()}/halil-cetin-kimdir`,
+          image: `${siteUrl()}/sac-ekim-uzmani-halil-cetin-portre.jpg`,
           description: "24 yılı aşkın tecrübesi ve 10.000'in üzerinde başarılı operasyonu ile Gaziantep ve Türkiye'nin önde gelen saç ekim uzmanlarından biridir.",
           knowsAbout: ["Saç Ekimi", "Sakal Ekimi", "FUE Tekniği", "DHI Tekniği", "Safir FUE"]
         }}

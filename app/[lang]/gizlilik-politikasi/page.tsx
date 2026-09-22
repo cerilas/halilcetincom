@@ -11,7 +11,7 @@ export default function GizlilikPolitikasiPage() {
       <h1 className="text-3xl font-display mb-8">Gizlilik Politikası</h1>
       <div className="prose prose-invert prose-gold max-w-none text-muted leading-relaxed">
         <p>
-          Halil Çetin Saç Ekim Merkezi olarak web sitemizi (www.halilcetin.com) ziyaret eden siz kullanıcılarımızın gizliliğine saygı duyuyor ve veri güvenliğinizi önemsiyoruz.
+          Halil Çetin Saç Ekim Merkezi olarak web sitemizi (halilcetinsacekimi.com) ziyaret eden siz kullanıcılarımızın gizliliğine saygı duyuyor ve veri güvenliğinizi önemsiyoruz.
         </p>
         
         <h2 className="text-xl text-foreground mt-8 mb-4">1. Toplanan Bilgiler</h2>

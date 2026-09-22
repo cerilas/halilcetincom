@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function siteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.halilcetin.com";
+  return process.env.NEXT_PUBLIC_SITE_URL ?? "https://halilcetinsacekimi.com";
 }
 
 export function whatsappHref(phone: string, message?: string) {

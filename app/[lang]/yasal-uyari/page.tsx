@@ -11,7 +11,7 @@ export default function YasalUyariPage() {
       <h1 className="text-3xl font-display mb-8">Yasal Uyarı</h1>
       <div className="prose prose-invert prose-gold max-w-none text-muted leading-relaxed">
         <p>
-          Halil Çetin Saç Ekim Merkezi ("Klinik") web sitesinde (www.halilcetin.com) yer alan tüm metinler, fotoğraflar, videolar, makaleler ve diğer içerikler yalnızca genel bilgilendirme amacı taşımaktadır.
+          Halil Çetin Saç Ekim Merkezi ("Klinik") web sitesinde (halilcetinsacekimi.com) yer alan tüm metinler, fotoğraflar, videolar, makaleler ve diğer içerikler yalnızca genel bilgilendirme amacı taşımaktadır.
         </p>
         
         <h2 className="text-xl text-foreground mt-8 mb-4">1. Tıbbi Tavsiye Değildir</h2>
