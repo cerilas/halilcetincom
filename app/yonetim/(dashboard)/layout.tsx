@@ -1,8 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { Sidebar } from "./sidebar";
-
-import { Toaster } from "sonner";
+import { SITES, type SiteId } from "@/lib/sites";
+import { DashboardShell } from "./dashboard-shell";
 
 export default async function DashboardLayout({
   children,
@@ -16,13 +15,12 @@ export default async function DashboardLayout({
     redirect("/yonetim/login");
   }
 
+  const currentSite = (cookieStore.get("admin_current_site")?.value || "halilcetin") as SiteId;
+  const siteConfig = SITES[currentSite] || SITES.halilcetin;
+
   return (
-    <div className="flex min-h-screen bg-background">
-      <Sidebar />
-      <main className="flex-1 p-6 lg:p-10">
-        {children}
-      </main>
-      <Toaster position="top-center" richColors theme="system" />
-    </div>
+    <DashboardShell currentSite={currentSite} siteConfig={siteConfig}>
+      {children}
+    </DashboardShell>
   );
 }

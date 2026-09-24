@@ -5,6 +5,7 @@ import { Heart, MessageCircle, Send, MoreHorizontal, User, Music } from "lucide-
 import { cn } from "@/lib/utils";
 
 interface Reel {
+  altText?: string | null;
   id: string;
   videoUrl: string;
   thumbnailUrl: string | null;
@@ -72,6 +73,8 @@ export function ReelCard({ reel, isActive = false, onActivate }: ReelCardProps) 
         loop
         muted
         playsInline
+        aria-label={reel.altText || reel.description || "Saç Ekimi Reels Videosu"}
+        title={reel.altText || reel.description || "Saç Ekimi Reels Videosu"}
       />
       
       {!isPlaying && (

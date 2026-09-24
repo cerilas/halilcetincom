@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Inquiry, SiteContent } from "@/lib/types";
+import { SiteSwitcher } from "@/components/admin/site-switcher";
+import { SITES, type SiteId } from "@/lib/sites";
 
 const tabs = [
   "klinik",
@@ -21,14 +23,17 @@ type Tab = (typeof tabs)[number];
 export function AdminDesk({
   initial,
   inquiries,
+  currentSite = "halilcetin",
 }: {
   initial: SiteContent;
   inquiries: Inquiry[];
+  currentSite?: SiteId;
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("klinik");
   const [content, setContent] = useState(initial);
   const [status, setStatus] = useState("");
+  const [site, setSite] = useState<SiteId>(currentSite);
 
   const patch = useMemo(
     () =>
@@ -38,12 +43,13 @@ export function AdminDesk({
   );
 
   async function save() {
-    const res = await fetch("/api/admin/content", {
+    setStatus("Kaydediliyor...");
+    const res = await fetch(`/api/admin/content?site=${site}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(content),
     });
-    setStatus(res.ok ? "Kaydedildi. Ana siteyi yenileyin." : "Kayıt başarısız.");
+    setStatus(res.ok ? `${SITES[site].name} başarıyla kaydedildi.` : "Kayıt başarısız.");
     if (res.ok) router.refresh();
   }
 
@@ -53,26 +59,21 @@ export function AdminDesk({
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="text-xs tracking-[0.28em] text-gold uppercase">CMS</p>
-          <h1 className="font-display text-4xl">İçerik paneli</h1>
+          <h1 className="font-display text-3xl">Site İçerikleri (CMS)</h1>
+          <p className="text-muted mt-1 text-sm">
+            {SITES[site]?.name || "Klinik"} site metinleri, başlıklar, tedaviler ve SSS içeriklerini buradan düzenleyebilirsiniz.
+          </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={save}
-            className="rounded-full bg-gold px-5 py-2 text-sm text-black"
+            className="rounded-xl bg-gold px-6 py-2.5 text-sm font-semibold text-black hover:bg-gold/90 transition-colors shadow-sm cursor-pointer"
           >
-            Kaydet
-          </button>
-          <button
-            type="button"
-            onClick={logout}
-            className="rounded-full border border-line px-5 py-2 text-sm"
-          >
-            Çıkış
+            Değişiklikleri Kaydet
           </button>
         </div>
       </div>

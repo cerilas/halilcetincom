@@ -1,10 +1,26 @@
 import { prisma } from "@/lib/db";
 import { saveSiteSettings } from "@/app/yonetim/actions/settings";
 import { PaintBucket } from "lucide-react";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { type SiteId, SITES } from "@/lib/sites";
 
 export const dynamic = "force-dynamic";
 
-export default async function SettingsPage() {
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ site?: string }>;
+}) {
+  const params = await searchParams;
+  const cookieStore = await cookies();
+  const site = (params.site || cookieStore.get("admin_current_site")?.value || "halilcetin") as SiteId;
+
+  // Tema ayarı sadece Halil Çetin için geçerlidir, Elif Ay için mesajlara yönlendir
+  if (site === "elifay") {
+    redirect("/yonetim/mesajlar");
+  }
+
   const settings = await prisma.siteSettings.findUnique({
     where: { id: "default" },
   });
@@ -31,9 +47,9 @@ export default async function SettingsPage() {
           <PaintBucket size={24} />
         </div>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Site Tema Ayarları (Aydınlık Mod)</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Tema Ayarları — Halil Çetin</h1>
           <p className="text-sm text-muted-foreground">
-            Sitenin aydınlık moddaki (Light Mode) genel renk paletini buradan değiştirebilirsiniz. Karanlık mod varsayılan renklerinde kalır.
+            Sitenin aydınlık moddaki (Light Mode) genel renk paletini buradan değiştirebilirsiniz.
           </p>
         </div>
       </div>
@@ -43,43 +59,41 @@ export default async function SettingsPage() {
           <div className="grid gap-6 md:grid-cols-2">
             
             <div className="space-y-2">
-              <label htmlFor="gold" className="text-sm font-medium">Ana Tema Rengi (Primary/Gold)</label>
+              <label htmlFor="gold" className="text-sm font-medium">Ana Tema Rengi (Primary)</label>
               <div className="flex gap-3">
                 <input 
                   type="color" 
                   id="gold" 
                   name="gold" 
-                  defaultValue={theme.gold} 
-                  className="h-10 w-14 cursor-pointer rounded-md border p-1"
+                  defaultValue={theme.gold}
+                  className="h-10 w-20 cursor-pointer rounded border p-1"
                 />
                 <input 
                   type="text" 
-                  defaultValue={theme.gold} 
-                  className="flex-1 rounded-md border px-3 text-sm font-mono"
-                  disabled
+                  defaultValue={theme.gold}
+                  className="flex-1 rounded-md border px-3 py-2 text-sm bg-background"
+                  readOnly
                 />
               </div>
-              <p className="text-xs text-muted-foreground">Butonlar, çizgiler ve önemli vurgular.</p>
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="goldSoft" className="text-sm font-medium">İkincil Tema Rengi (Secondary/Soft)</label>
+              <label htmlFor="goldSoft" className="text-sm font-medium">İkincil / Vurgu Rengi</label>
               <div className="flex gap-3">
                 <input 
                   type="color" 
                   id="goldSoft" 
                   name="goldSoft" 
-                  defaultValue={theme.goldSoft} 
-                  className="h-10 w-14 cursor-pointer rounded-md border p-1"
+                  defaultValue={theme.goldSoft}
+                  className="h-10 w-20 cursor-pointer rounded border p-1"
                 />
                 <input 
                   type="text" 
-                  defaultValue={theme.goldSoft} 
-                  className="flex-1 rounded-md border px-3 text-sm font-mono"
-                  disabled
+                  defaultValue={theme.goldSoft}
+                  className="flex-1 rounded-md border px-3 py-2 text-sm bg-background"
+                  readOnly
                 />
               </div>
-              <p className="text-xs text-muted-foreground">İkincil detaylar ve yumuşak arka planlar.</p>
             </div>
 
             <div className="space-y-2">
@@ -89,47 +103,45 @@ export default async function SettingsPage() {
                   type="color" 
                   id="background" 
                   name="background" 
-                  defaultValue={theme.background} 
-                  className="h-10 w-14 cursor-pointer rounded-md border p-1"
+                  defaultValue={theme.background}
+                  className="h-10 w-20 cursor-pointer rounded border p-1"
                 />
                 <input 
                   type="text" 
-                  defaultValue={theme.background} 
-                  className="flex-1 rounded-md border px-3 text-sm font-mono"
-                  disabled
+                  defaultValue={theme.background}
+                  className="flex-1 rounded-md border px-3 py-2 text-sm bg-background"
+                  readOnly
                 />
               </div>
-              <p className="text-xs text-muted-foreground">Sitenin genel zemin rengi.</p>
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="foreground" className="text-sm font-medium">Yazı Rengi (Foreground)</label>
+              <label htmlFor="foreground" className="text-sm font-medium">Yazı / Metin Rengi</label>
               <div className="flex gap-3">
                 <input 
                   type="color" 
                   id="foreground" 
                   name="foreground" 
-                  defaultValue={theme.foreground} 
-                  className="h-10 w-14 cursor-pointer rounded-md border p-1"
+                  defaultValue={theme.foreground}
+                  className="h-10 w-20 cursor-pointer rounded border p-1"
                 />
                 <input 
                   type="text" 
-                  defaultValue={theme.foreground} 
-                  className="flex-1 rounded-md border px-3 text-sm font-mono"
-                  disabled
+                  defaultValue={theme.foreground}
+                  className="flex-1 rounded-md border px-3 py-2 text-sm bg-background"
+                  readOnly
                 />
               </div>
-              <p className="text-xs text-muted-foreground">Genel başlık ve okunabilir metin rengi.</p>
             </div>
 
           </div>
 
-          <div className="pt-4 flex justify-end border-t">
-            <button 
-              type="submit" 
-              className="rounded-md bg-primary px-8 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+          <div className="flex justify-end pt-4 border-t">
+            <button
+              type="submit"
+              className="rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
             >
-              Ayarları Kaydet
+              Kaydet
             </button>
           </div>
         </form>

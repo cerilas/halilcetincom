@@ -1,0 +1,494 @@
+{
+  "clinic": {
+    "name": "Elif Ay",
+    "legalName": "Elif Ay Hair & Dent Coordination",
+    "tagline": "Her detayda insan odağı.",
+    "phone": "0 536 491 60 40",
+    "whatsapp": "905364916040",
+    "email": "info@elifaysacekimi.com",
+    "address": "Gaziantep / Şehitkamil",
+    "hours": "Pazartesi – Cumartesi, 09:00 – 19:00",
+    "doctorName": "Saç Ekim Koordinatörü Elif Ay",
+    "doctorTitle": "Saç Ekimi & Diş Tedavisi Koordinatörü"
+  },
+  "seo": {
+    "title": "Elif Ay Hair & Dent Coordination | Gaziantep Saç Ekimi",
+    "description": "Gaziantep en iyi saç ekim merkezi yaklaşımıyla; doğal ön saç çizgisi tasarımı, Gold FUE ve DHI Choi kalemiyle kişiye özel hassas planlama.",
+    "keywords": [
+      "elif ay saç ekimi",
+      "gaziantep saç ekimi",
+      "elif ay hair dent",
+      "gold fue saç ekimi",
+      "dhi safir saç ekimi",
+      "gaziantep en iyi saç ekimi"
+    ]
+  },
+  "hero": {
+    "eyebrow": "Gaziantep · Elif Ay Farkı",
+    "title": "Her detayda",
+    "italic": "insan odağı.",
+    "subtitle": "Doğal ön saç çizgisi tasarımı, Gold FUE ve DHI Choi kalemiyle kişiye özel hassas planlama.",
+    "primaryCta": "Ücretsiz Analiz Al",
+    "secondaryCta": "Reels & Sonuçları İncele"
+  },
+  "stats": [
+    {
+      "id": "years",
+      "value": 24,
+      "suffix": "+",
+      "label": "Saç Ekiminde Klinik Deneyim"
+    },
+    {
+      "id": "ops",
+      "value": 21000,
+      "suffix": "+",
+      "label": "Saç ve Sakal Ekimi Deneyimi"
+    },
+    {
+      "id": "sat",
+      "value": 98,
+      "suffix": "%",
+      "label": "Saç Ekimi Hasta Memnuniyeti"
+    },
+    {
+      "id": "follow",
+      "value": 12,
+      "suffix": " ay",
+      "label": "Saç Ekimi Sonrası Takip"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "fue",
+      "slug": "fue-sac-ekimi",
+      "title": "FUE Saç Ekimi",
+      "image": "/protocols/dogal-sac-cizgisi-tasarimi-fue.jpg",
+      "excerpt": "Mikro motor ile folikül bazlı alım. İz bırakmayan, doğal yönelimli ekim.",
+      "description": "Gaziantep FUE saç ekimi merkezimizde uyguladığımız bu teknik, greftlerin tek tek mikro motorlar ile donör bölgeden alınarak ekilmesi işlemidir. Doğal saç çizgisi tasarımı ve kişiye özel yoğunluk planlaması ile kalıcı, estetik ve ağrısız sonuçlar sunuyoruz. Saç Ekim Uzmanı Halil Çetin liderliğinde, donör alanınızı koruyarak en yüksek greft sayısına güvenli bir şekilde ulaşıyor ve saç dökülmesi probleminize ömür boyu kalıcı bir çözüm getiriyoruz.",
+      "grafts": "2.500 – 4.500 greft",
+      "duration": "6 – 8 saat",
+      "contentHtml": "\n    <h2>FUE Saç Ekimi Nedir?</h2>\n    <p>FUE (Follicular Unit Extraction), saç ekimi dünyasında en çok bilinen ve uygulanan, minimal invaziv bir saç restorasyon yöntemidir. Gaziantep ve tüm dünyada altın standart kabul edilen bu yöntemde, donör bölgedeki saç kökleri özel mikro motor uçlarıyla tek tek, etrafındaki dokuya zarar vermeden toplanır.</p>\n    \n    <h3>FUE Tekniğinin Avantajları</h3>\n    <ul>\n      <li><strong>İz Bırakmaz:</strong> Klasik FUT yönteminin aksine deride kesi yapılmaz, dolayısıyla operasyon sonrasında ensede dikiş izi kalmaz.</li>\n      <li><strong>Hızlı İyileşme:</strong> Minimal doku hasarı sayesinde günlük hayata dönüş son derece hızlıdır.</li>\n      <li><strong>Yüksek Greft Sayısı:</strong> Tek seansta 4.500 ile 5.000 grefte kadar (yaklaşık 10.000 - 12.500 saç teli) ekim yapma imkanı sunar.</li>\n      <li><strong>Doğal Sonuçlar:</strong> Alınan kökler, dökülme bölgesinde açılan mikro kanallara doğal saç çıkış yönüne uygun olarak yerleştirilir.</li>\n    </ul>\n\n    <h3>Halil Çetin Farkıyla FUE</h3>\n    <p>Saç Ekim Uzmanı Halil Çetin ve ekibi, FUE operasyonlarında greftlerin canlı kalma süresini maksimize eden özel solüsyonlar kullanır. Hastanın ön saç çizgisi tamamen <strong>altın oran</strong> prensiplerine göre kişiye özel tasarlanır. Asimetrik çizimler veya tek tip \"fabrika üretimi\" saç çizgilerinden kesinlikle kaçınılarak, kişinin yaşına ve yüz anatomisine en uygun profil elde edilir.</p>\n  "
+    },
+    {
+      "id": "dhi",
+      "slug": "dhi-sac-ekimi",
+      "title": "DHI Saç Ekimi",
+      "image": "/protocols/gaziantep-dhi-sac-ekimi-tepe-bolgesi-sonuclari.jpg",
+      "excerpt": "Choi implanter ile kanal açmadan ekim. Daha kontrollü açı ve yoğunluk.",
+      "description": "DHI (Direct Hair Implantation) saç ekimi, özel Choi kalemleri kullanılarak saç köklerinin kanal açılmadan doğrudan cilt altına yerleştirildiği yenilikçi bir yöntemdir. Özellikle Gaziantep'te tıraşsız saç ekimi ve mevcut saç aralarına sıklaştırma arayan hastalarımız için idealdir. Bu teknik, saç kökünün açısını ve yönünü mükemmel bir şekilde kontrol etmemizi sağlayarak, tamamen doğal bir görünüm elde etmemize olanak tanır. Doku hasarı minimum olduğu için iyileşme süreci oldukça hızlıdır.",
+      "grafts": "2.000 – 3.500 greft",
+      "duration": "7 – 9 saat",
+      "contentHtml": "\n    <h2>DHI Saç Ekimi (Doğrudan Saç Ekimi) Nedir?</h2>\n    <p>DHI (Direct Hair Implantation), saç ekim teknolojisinde gelinen en son noktalardan biridir. Bu teknikte <strong>Choi Pen</strong> (Choi Kalemi) adı verilen özel medikal kalemler kullanılır. En büyük özelliği, kanal açma ve saç kökünü yerleştirme işleminin aynı anda yapılmasına olanak tanımasıdır.</p>\n    \n    <h3>Neden DHI Tekniğini Tercih Etmelisiniz?</h3>\n    <ul>\n      <li><strong>Tıraşsız Saç Ekimi İmkanı:</strong> Özellikle kadınlar veya saçlarını tamamen kestirmek istemeyen yöneticiler/profesyoneller için idealdir. Sadece donör bölgenin tıraş edilmesi veya tamamen tıraşsız ekim seçenekleri sunulur.</li>\n      <li><strong>Yüksek Sıklık (Yoğunluk):</strong> İnce uçlu Choi kalemleri sayesinde saç kökleri birbirine çok daha yakın ekilebilir, bu da dar alanlarda mükemmel yoğunluk sağlar.</li>\n      <li><strong>Minimum Travma ve Kanama:</strong> Önceden kanal açılmadığı için derideki tahribat minimum düzeydedir. İyileşme süreci çok daha hızlıdır.</li>\n    </ul>\n\n    <h3>İşlem Süreci ve Güvenilirlik</h3>\n    <p>DHI tekniği, diğer yöntemlere göre çok daha yüksek bir el becerisi, tecrübe ve ekip koordinasyonu gerektirir. Halil Çetin ve uzman ekibi, 24 yıllık tecrübesiyle DHI operasyonlarını sıfır hata toleransıyla yürütür. Ekim sonrası saçların tutunma oranı (survival rate) %98'in üzerindedir.</p>\n  ",
+      "imageAlt": "Gaziantep DHI Saç Ekimi Tepe Bölgesi Öncesi ve Sonrası Sonuçları"
+    },
+    {
+      "id": "safir",
+      "slug": "safir-fue",
+      "title": "Safir FUE",
+      "image": "/protocols/gaziantep-safir-fue-sac-ekimi-ucu.jpg",
+      "excerpt": "Safir uçlu kanallar. Daha ince kesi, daha hızlı iyileşme yüzeyi.",
+      "description": "Safir FUE saç ekimi, klasik metal uçlar yerine gerçek safir cevherinden üretilen pürüzsüz ve ultra keskin uçların kullanıldığı premium bir işlemdir. Gaziantep saç ekimi kliniğimizde uygulanan bu gelişmiş yöntemle, doku travması en aza indirilir ve mikro kanallar saç köküne tam uyumlu olarak mikroskobik boyutta açılır. Daha sık, gür ve doğal saçlara çok daha hızlı bir iyileşme süreciyle kavuşmanızı sağlayan Safir FUE, son derece konforlu bir operasyon deneyimi sunar.",
+      "grafts": "3.000 – 5.000 greft",
+      "duration": "6 – 8 saat",
+      "contentHtml": "\n    <h2>Safir FUE (Sapphire FUE) Nedir?</h2>\n    <p>Safir FUE, klasik FUE yönteminin çok daha yenilikçi ve doku dostu bir versiyonudur. Ekim yapılacak alana kanallar (yuvalar) açılırken geleneksel çelik slitler yerine, gerçek doğal <strong>safir taşından</strong> üretilen çok keskin ve pürüzsüz uçlar kullanılır.</p>\n    \n    <h3>Safir FUE'nin Tıbbi Avantajları</h3>\n    <ul>\n      <li><strong>Daha Pürüzsüz Kanallar:</strong> Safir bıçakların antibakteriyel yüzeyi ve V şeklindeki yapısı sayesinde ciltte çok daha küçük ve kusursuz kanallar açılır.</li>\n      <li><strong>Köklerin Daha İyi Tutunması:</strong> Kanallar, saç köklerinin boyutuna birebir uygun açıldığı için greftlerin (köklerin) yerinden oynaması veya açılarının bozulması riski ortadan kalkar.</li>\n      <li><strong>Daha Sıkı ve Yoğun Ekim:</strong> Uçların inceliği sayesinde, santimetrekare başına düşen saç kökü sayısı artırılabilir.</li>\n      <li><strong>Daha Az Ödem:</strong> Klasik yöntemlere kıyasla kafa derisine çok daha az sıvı enjekte edilir ve doku travması azaldığı için operasyon sonrası şişlik (ödem) minimum seviyede kalır.</li>\n    </ul>\n\n    <h3>Safir FUE ile Doğallığın Zirvesi</h3>\n    <p>Kliniğimizde Safir FUE tekniği, özellikle alın bölgesi ve tepe bölgelerinde geniş açıklığı olan hastalarımız için birinci tercih olmaktadır. Halil Çetin Hair Transplant kliniğinde, uluslararası ISHRS standartlarına uygun olarak en kaliteli safir uçlar sadece tek bir hasta için kullanılıp imha edilmektedir.</p>\n  ",
+      "imageAlt": "Gaziantep Safir FUE Saç Ekimi Operasyonu ve Kullanılan Gerçek Safir Uç"
+    },
+    {
+      "id": "beard",
+      "slug": "sakal-ekimi",
+      "title": "Sakal & Kaş Ekimi",
+      "image": "/protocols/gaziantep-sakal-kas-ekimi-oncesi-sonrasi.jpg",
+      "excerpt": "Yüz oranlarına göre tasarlanan sakal, favori ve kaş yoğunluğu.",
+      "description": "Yüz hatlarınıza altın orana uygun, tamamen doğal bir görünüm kazandıran sakal, bıyık ve kaş ekimi uygulamalarımız, estetik cerrahi hassasiyetiyle gerçekleştirilir. Yüz simetrisi ve kıl çıkış yönleri titizlikle hesaplanarak yapılan bu ekim işlemleri, seyrelme veya yara izi gibi sorunları kalıcı olarak ortadan kaldırır. Saç Ekim Uzmanı Halil Çetin'in deneyimiyle yüzünüzün karakterine en uygun, karizmatik ve dolgun sonuçlara kliniğimizde güvenle ulaşabilirsiniz.",
+      "grafts": "800 – 2.500 greft",
+      "duration": "3 – 6 saat",
+      "imageAlt": "Gaziantep Sakal ve Kaş Ekimi Öncesi Sonrası Sonuçları"
+    }
+  ],
+  "process": [
+    {
+      "id": "consult",
+      "title": "1. Analiz & Konsültasyon",
+      "body": "Uzman ekibimiz tarafından dökülme evreniz, donör bölge kapasiteniz ve greft ihtiyacınız detaylıca analiz edilir. Beklentileriniz dinlenerek size en uygun ekim planlaması oluşturulur."
+    },
+    {
+      "id": "design",
+      "title": "2. Kişiye Özel Tasarım",
+      "body": "Yüz hatlarınız, altın oran ve kas yapınız dikkate alınarak en doğal görünümü verecek şekilde ön hat, sakal veya kaş kontürü tasarlanır. Ortak onay sağlanmadan asla operasyona başlanmaz."
+    },
+    {
+      "id": "extract",
+      "title": "3. Ağrısız Greft Alımı",
+      "body": "Konforlu lokal anestezi sonrası, donör bölgeden sağlıklı saç kökleri (greftler) mikro-motorlarla tek tek toplanır. Hücre canlılığını korumak için kökler özel solüsyonlarda bekletilir."
+    },
+    {
+      "id": "place",
+      "title": "4. Mikro Kanal ve Ekim",
+      "body": "Seçilen yönteme (Safir FUE veya DHI) göre doğal çıkış yönü, açısı ve derinliği hesaplanarak kökler yerleştirilir. Özellikle ön hatta maksimum doğallık hedeflenir."
+    },
+    {
+      "id": "care",
+      "title": "5. İlk Yıkama ve İyileşme",
+      "body": "Operasyon sonrası ilk yıkamanız klinikte özenle yapılır. Size verilen özel losyonlarla 10 gün içinde kabuklanma atlatılır. Bu süreçte uzmanlarımız WhatsApp üzerinden sizi adım adım takip eder."
+    },
+    {
+      "id": "grow",
+      "title": "6. Şok Dökülme ve Final",
+      "body": "İlk ay yaşanan geçici 'şok dökülme' sonrası, 3. aydan itibaren yeni kökleriniz kalıcı olarak filizlenmeye başlar. 12. ayın sonunda planlanan o kusursuz, gür ve doğal görünüme kavuşursunuz."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t1",
+      "name": "Mert K.",
+      "country": "İstanbul",
+      "quote": "Çizgi abartısız duruyor. 10. ayda tararken kendi saçım gibi hissettim. Klinik süreci net anlattı, sürpriz çıkmadı.",
+      "rating": 5
+    },
+    {
+      "id": "t2",
+      "name": "James R.",
+      "country": "Londra",
+      "quote": "Transfer, otel ve operasyon tek elden yürüdü. Donör alanım doğal kaldı — en çok bunu önemsiyordum.",
+      "rating": 5
+    },
+    {
+      "id": "t3",
+      "name": "Emre A.",
+      "country": "Ankara",
+      "quote": "DHI ile sıklaştırma yaptık. Mevcut saçlarım korundu, tepe boşluğu kapandı. Takip 12 ay sürdü.",
+      "rating": 5
+    },
+    {
+      "id": "t4",
+      "name": "Lukas S.",
+      "country": "Berlin",
+      "quote": "Klinik teknolojik görünüyor ama konuşma dili sade. Greft sayısı şişirilmedi. Sonuç yüzüme uyuyor.",
+      "rating": 5
+    }
+  ],
+  "faqs": [
+    {
+      "id": "f1",
+      "question": "Saç ekimi kalıcı mıdır?",
+      "answer": "Donör bölgeden alınan foliküller genetik olarak dökülmeye dirençlidir. Doğru planlama ve donör koruması ile ekilen greftler kalıcıdır. İlerleyen dökülme için medikal destek gerekebilir."
+    },
+    {
+      "id": "f2",
+      "question": "FUE mi DHI mi?",
+      "answer": "Geniş alan ve yüksek greft sayısında FUE / Safir FUE; saç çizgisi, sıklaştırma ve mevcut saçı koruma ihtiyacında DHI öne çıkar. Karar, analiz sonrası verilir."
+    },
+    {
+      "id": "f3",
+      "question": "Ne zaman işe dönerim?",
+      "answer": "Masa başı işler için genelde 3–5 gün yeterlidir. Kabuklar 10 gün içinde dökülür. Ağır spor 1 ay ertelenir."
+    },
+    {
+      "id": "f4",
+      "question": "Şok dökülme normal midir?",
+      "answer": "Evet. 2–8. haftalar arasında ekilen saçlar geçici dökülebilir. 3. aydan itibaren yeni çıkış başlar, 12. ayda final yoğunluk görülür."
+    },
+    {
+      "id": "f5",
+      "question": "Yurt dışından hasta kabul ediyor musunuz?",
+      "answer": "Evet. Online fotoğraf analizi, transfer ve konaklama koordinasyonu sunuyoruz. Operasyon günü Gaziantep'te olmanız yeterlidir."
+    }
+  ],
+  "about": {
+    "eyebrow": "Kurucu & Başuzman",
+    "title": "Saç Ekim Uzmanı",
+    "titleName": "Halil Çetin",
+    "heroText": "Saç ekimi sadece bir cerrahi işlem değil, tıbbın ve estetik vizyonun kusursuz birleşimidir. Doğal, kalıcı ve kimsede anlaşılmayan sonuçlar için tecrübeli ellere güvenin.",
+    "experienceYears": "24+",
+    "experienceText": "Yıllık Tecrübe",
+    "section1": {
+      "title": "Estetik ve Tıbbın Kusursuz Birleşimi",
+      "p1": "Gaziantep merkezli kliniğinde Türkiye'nin dört bir yanından ve Avrupa'dan gelen hastalara hizmet veren <strong>Saç Ekim Uzmanı Halil Çetin</strong>, saç restorasyonu alanında bölgesinin en çok tercih edilen ve güvenilen isimlerinin başında gelmektedir.",
+      "p2": "24 yılı aşkın mesleki hayatında 10.000'in üzerinde hastanın saç, sakal ve kaş ekimi operasyonunu bizzat yönetmiş, binlerce insanın hayatına ve özgüvenine pozitif dokunuşlar yapmıştır. Sıradan ve \"seri üretim\" mantığıyla çalışan saç ekim merkezlerinin aksine Halil Çetin, <strong>\"butik ve kişiye özel\"</strong> tedavi protokolünü benimsemektedir.",
+      "p3": "Saç ekimi operasyonlarında başarı oranını maksimize eden Safir FUE (Sapphire FUE) ve DHI (Doğrudan Saç Ekimi) teknolojilerini en güncel cihazlarla uygulamaktadır."
+    },
+    "section2": {
+      "title": "Operasyon Masasındaki Hassasiyet",
+      "p1": "Başarılı bir saç ekiminin sırrı sadece köklerin toplanıp ekilmesi değildir. <strong>Köklerin hangi açıyla, hangi derinlikte ve nasıl bir ön saç çizgisi tasarımıyla ekileceği</strong> asıl farkı yaratan unsurdur. Halil Çetin, operasyon masasında bir sanatçı titizliğiyle çalışır.",
+      "p2": "Altın oran kurallarına uygun olarak planlanan saç çizgisi tasarımı, hastanın yaşına, yüz anatomisine ve beklentilerine göre lazer cetveller kullanılarak çizilir. İşlem esnasında donör bölgeden alınan her bir greft (saç kökü), canlılığını yitirmeden, en uygun solüsyonlarda bekletilerek yeni yuvalarına transfer edilir."
+    },
+    "galleryTitle": "Modern Klinik & Estetik Bakış Açısı",
+    "qualificationsTitle": "Neden Halil Çetin?",
+    "qualifications": [
+      "24+ Yıllık Kesintisiz Saç Ekimi Tecrübesi",
+      "10.000'in Üzerinde Başarılı Saç ve Sakal Ekimi Operasyonu",
+      "DHI (Choi Pen) ve Safir FUE Yöntemlerinde İleri Düzey Uzmanlık",
+      "Uluslararası Saç Restorasyon Cerrahisi Derneği (ISHRS) Standartlarında Tedavi",
+      "Tam Donanımlı VIP Hastane Ortamında Steril Operasyon",
+      "Kişiye Özel Doğal Saç Çizgisi (Altın Oran) Tasarımı"
+    ],
+    "ctaBtn": "Ücretsiz Analiz Alın"
+  },
+  "ui": {
+    "quickLinks": "Hızlı Bağlantılar",
+    "contactInfo": "İletişim Bilgileri",
+    "faqTitle": "Sık Sorulan Sorular",
+    "serviceAreas": "Hizmet Bölgelerimiz",
+    "allRightsReserved": "Tüm Hakları Saklıdır.",
+    "whatsappCta": "Merhaba, saç ekimi hakkında bilgi almak istiyorum.",
+    "whatsappAria": "WhatsApp ile iletişime geçin",
+    "appointment": "Randevu Al",
+    "cta": {
+      "eyebrow": "Ücretsiz analiz",
+      "title": "Fotoğrafınızı gönderin. Hemen ücretsiz saç ekim analizinizi alın.",
+      "fillForm": "Formu doldur",
+      "whatsapp": "WhatsApp"
+    },
+    "gallery": {
+      "eyebrow": "Kanıtlanmış Sonuçlar",
+      "title": "Halil Çetin ile Büyük Değişim.",
+      "before": "Öncesi",
+      "after": "Sonrası",
+      "monthsLater": "ay sonra",
+      "loadMore": "Daha fazla sonuç yükle"
+    },
+    "whatsappAnalysis": "Merhaba, ücretsiz saç ekimi analizi için ulaşıyorum.",
+    "contact": {
+      "eyebrow": "İletişim",
+      "title": "Analiz için yazın.",
+      "callNow": "Hemen Arayın",
+      "whatsappLine": "WhatsApp Hattından Ulaşın",
+      "form": {
+        "title": "İletişim Formu",
+        "name": "Ad soyad",
+        "phone": "Telefon",
+        "email": "E-posta",
+        "message": "Mesaj",
+        "send": "Gönder",
+        "success": "Talebiniz alındı. En kısa sürede dönüş yapacağız.",
+        "error": "Gönderilemedi. Tekrar deneyin."
+      }
+    },
+    "booking": {
+      "title": "Randevu Alın",
+      "description": "Aşağıdaki takvimden size en uygun gün ve saati seçerek ücretsiz saç analizi ve planlama görüşmesi için yerinizi ayırtın.",
+      "tabs": {
+        "book": "Randevu Al",
+        "manage": "Randevularım"
+      },
+      "types": {
+        "consultation": {
+          "label": "Ön Görüşme",
+          "desc": "Süreci planlamak ve tanışmak için"
+        },
+        "analysis": {
+          "label": "Saç Analizi",
+          "desc": "Kök yapınızın detaylı incelenmesi"
+        },
+        "care": {
+          "label": "Bakım (PRP vb.)",
+          "desc": "PRP, Mezoterapi ve güçlendirme"
+        },
+        "control": {
+          "label": "Kontrol",
+          "desc": "Ekim sonrası rutin takip ve inceleme"
+        }
+      },
+      "form": {
+        "date": "Tarih Seçin",
+        "time": "Saat Seçin",
+        "noSlots": "Bu tarihte uygun saat bulunmuyor.",
+        "details": "Kişisel Bilgiler",
+        "name": "Ad Soyad",
+        "phone": "Telefon (05xx...)",
+        "email": "E-posta (Opsiyonel)",
+        "confirm": "Randevuyu Onayla",
+        "success": "Randevunuz Başarıyla Oluşturuldu",
+        "successDesc": "En kısa sürede sizinle iletişime geçeceğiz.",
+        "manageDesc": "Mevcut randevularınızı görüntülemek ve iptal etmek için telefon numaranızı girin.",
+        "search": "Sorgula",
+        "cancel": "İptal Et",
+        "cancelConfirm": "İptal etmek istediğinize emin misiniz?",
+        "cancelYes": "Evet, İptal Et",
+        "cancelNo": "Vazgeç"
+      }
+    },
+    "bio": {
+      "founderTitle": "Kurucu & Saç Ekim Uzmanı",
+      "expertiseAndTrust": "Uzmanlık ve Güven",
+      "experience": "FUE & Gold Saç Ekimi Uzmanlığı",
+      "description": "Standart FUE ve altın uçlu özel Gold Saç Ekimi tekniklerindeki yılların tecrübesiyle, doğal, izsiz ve kalıcı sonuçlar. Saç ekiminde güvenilir ellerdesiniz.",
+      "button": "Saç Ekim Uzmanı Halil Çetin"
+    },
+    "home": {
+      "treatmentsEyebrow": "Tedaviler",
+      "treatmentsTitle": "Protokole göre, pakete göre değil.",
+      "allTreatments": "Tüm tedaviler",
+      "testimonialsEyebrow": "Danışanlar",
+      "faqTitle": "Sık sorulanlar",
+      "marquee": [
+        "FUE",
+        "DHI",
+        "Safir FUE",
+        "Sakal ekimi",
+        "Doğal saç çizgisi",
+        "12 ay takip",
+        "Gaziantep"
+      ],
+      "reelsTitle": "Öne Çıkan Sonuçlar",
+      "reelsSubtitle": "Gerçek hastalarımızın operasyon süreçleri ve sonuçları.",
+      "processEyebrow": "Süreç",
+      "processTitle": "Kusursuz Sonuca Giden 6 Adım.",
+      "swipeHint": "Kaydırın · 12. ay sonuç",
+      "goldSection": {
+        "eyebrow": "PREMIUM DENEYİM",
+        "title": "Gold Saç Ekimi",
+        "description": "Altın uçlu özel medikal enstrümanlar kullanılarak gerçekleştirilen bu yenilikçi teknik, doku hasarını minimuma indirirken iyileşme hızını en üst seviyeye çıkarır. Saç ekiminde lüks ve konforun birleşimi.",
+        "features": [
+          "Daha Hızlı İyileşme Süreci",
+          "Sıfır Doku Hasarı Garantisi",
+          "Doğal Altın Oran Tasarımı",
+          "İzsiz ve Ağrısız Operasyon"
+        ],
+        "cta": "Hemen Randevu Al"
+      }
+    },
+    "footer": {
+      "developedBy": "Cerilas tarafından geliştirildi",
+      "adminPanel": "Yönetim Paneli"
+    },
+    "treatment": {
+      "pageTitle": "Teknikler, yüzünüze göre.",
+      "pageSubtitle": "Her yöntem bir pazarlama adı değil; donör, yoğunluk ve çizgi ihtiyacına göre seçilen bir araçtır.",
+      "backToTreatments": "← Tedaviler",
+      "analyzeBtn": "Bu tedavi için analiz",
+      "imageAltSuffix": "- Saç Ekimi Operasyonu"
+    },
+    "knowledgeBase": {
+      "eyebrow": "Kütüphane",
+      "title": "Bilgi Bankası",
+      "description": "Saç ekimi, saç sağlığı ve medikal estetik hakkında bilimsel kaynaklara dayalı detaylı rehberler.",
+      "specialContentCount": "özel içerik",
+      "libraryHas": "Kütüphanede",
+      "found": "bulunuyor.",
+      "noMatch": "aramasıyla eşleşen makale bulunamadı.",
+      "noArticles": "Henüz makale bulunmamaktadır.",
+      "readAll": "Tümünü Oku",
+      "prev": "Önceki",
+      "next": "Sonraki",
+      "page": "Sayfa",
+      "backToLibrary": "← Kütüphaneye Dön",
+      "categories": {
+        "Maliyet ve Planlama": "Maliyet ve Planlama",
+        "Tedavi Yöntemleri": "Tedavi Yöntemleri",
+        "İyileşme ve Bakım": "İyileşme ve Bakım",
+        "Sık Sorulan Sorular": "Sık Sorulan Sorular",
+        "Kalıcılık": "Kalıcılık",
+        "Diğer": "Diğer"
+      }
+    }
+  },
+  "headerLinks": [
+    {
+      "href": "/halil-cetin-kimdir",
+      "label": "Hakkımızda"
+    },
+    {
+      "href": "/tedaviler",
+      "label": "Tedaviler"
+    },
+    {
+      "href": "/surec",
+      "label": "Süreç"
+    },
+    {
+      "href": "/bilgi-bankasi",
+      "label": "Bilgi Bankası"
+    },
+    {
+      "href": "/iletisim",
+      "label": "İletişim"
+    }
+  ],
+  "legalLinks": [
+    {
+      "name": "Aydınlatma Metni & KVKK",
+      "href": "/kvkk"
+    },
+    {
+      "name": "Gizlilik Politikası",
+      "href": "/gizlilik-politikasi"
+    },
+    {
+      "name": "Kullanım Koşulları",
+      "href": "/kullanim-kosullari"
+    },
+    {
+      "name": "Çerez Politikası",
+      "href": "/cerez-politikasi"
+    },
+    {
+      "name": "Yasal Uyarı",
+      "href": "/yasal-uyari"
+    }
+  ],
+  "footerFaqs": [
+    "Saç ekimi fiyatları 2026 ne kadar?",
+    "Gaziantep en iyi saç ekim merkezi nasıl seçilir?",
+    "Saç ekimi işlemi acıtır mı, ağrılı mıdır?",
+    "Saç ekimi sonrası iyileşme süreci kaç gün sürer?",
+    "FUE mi yoksa DHI saç ekimi mi daha iyi?",
+    "Saç ekimi operasyonu kaç saat sürer?",
+    "Saç ekimi sonrası ilk yıkama ne zaman yapılır?",
+    "Tıraşsız saç ekimi mümkün mü, kimlere yapılır?",
+    "Saç ekimi için uygun yaş aralığı nedir?",
+    "Ekilen saçlar ileride dökülür mü, kalıcı mıdır?",
+    "Saç ekimi sonuçları ne zaman tam belli olur?",
+    "Saç ekimi sonrası şapka takılır mı?",
+    "Saç ekimi sonrası spor ve egzersiz ne zaman yapılır?",
+    "Saç ekiminden sonra iz kalır mı?",
+    "Kadınlarda saç ekimi nasıl yapılır?",
+    "Saç ekiminde greft hesaplama nasıl yapılır?",
+    "Sigara ve alkol tüketimi saç ekimini etkiler mi?",
+    "Saç ekiminde kök hücre ve PRP tedavisi faydalı mı?",
+    "Şeker ve tansiyon hastaları saç ekimi yaptırabilir mi?",
+    "Saç ekimi yaz aylarında sıcakta yapılır mı?"
+  ],
+  "seoLocations": [
+    "Gaziantep Saç Ekimi",
+    "Gaziantep Şahinbey Saç Ekimi",
+    "Gaziantep Şehitkamil Saç Ekimi",
+    "Nizip Saç Ekimi",
+    "Oğuzeli Saç Ekimi",
+    "İslahiye Saç Ekimi",
+    "Nurdağı Saç Ekimi",
+    "Diyarbakır Saç Ekimi",
+    "Diyarbakır Kayapınar Saç Ekimi",
+    "Diyarbakır Yenişehir Saç Ekimi",
+    "Bağlar Saç Ekimi",
+    "Şanlıurfa Saç Ekimi",
+    "Urfa Karaköprü Saç Ekimi",
+    "Siverek Saç Ekimi",
+    "Birecik Saç Ekimi",
+    "Viranşehir Saç Ekimi",
+    "Mardin Saç Ekimi",
+    "Kızıltepe Saç Ekimi",
+    "Midyat Saç Ekimi",
+    "Nusaybin Saç Ekimi",
+    "Batman Saç Ekimi",
+    "Kozluk Saç Ekimi",
+    "Adıyaman Saç Ekimi",
+    "Besni Saç Ekimi",
+    "Kahta Saç Ekimi",
+    "Osmaniye Saç Ekimi",
+    "Kadirli Saç Ekimi",
+    "Düziçi Saç Ekimi",
+    "Kahramanmaraş Saç Ekimi",
+    "Elbistan Saç Ekimi",
+    "Onikişubat Saç Ekimi",
+    "Elazığ Saç Ekimi",
+    "Malatya Saç Ekimi",
+    "Kilis Saç Ekimi",
+    "Şırnak Saç Ekimi",
+    "Cizre Saç Ekimi",
+    "Silopi Saç Ekimi",
+    "Hatay Saç Ekimi",
+    "İskenderun Saç Ekimi",
+    "Antakya Saç Ekimi"
+  ]
+}

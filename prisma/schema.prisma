@@ -37,6 +37,7 @@ model Article {
 
 model PageView {
   id        String   @id @default(cuid())
+  clinic    String   @default("halilcetin")
   sessionId String
   url       String
   referrer  String?
@@ -59,6 +60,7 @@ model AppointmentSettings {
 
 model Appointment {
   id        String   @id @default(cuid())
+  clinic    String   @default("halilcetin")
   name      String
   phone     String
   email     String?
@@ -70,11 +72,13 @@ model Appointment {
 
 model Reel {
   id          String   @id @default(cuid())
+  clinic      String   @default("halilcetin")
   videoUrl    String
   thumbnailUrl String?
   profileName String   @default("halilcetin")
   profilePic  String?
   description String?
+  altText     String?
   likes       Int      @default(0)
   comments    Int      @default(0)
   createdAt   DateTime @default(now())
@@ -87,4 +91,32 @@ model SiteSettings {
   id          String   @id @default("default")
   themeConfig String   @default("{}") // JSON string for theme config (colors, etc.)
   updatedAt   DateTime @updatedAt
+}
+
+model Article_ElifAy {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  category          String
+  coverImage        String?
+  title             String
+  contentHtml       String
+  metaTitle         String?
+  metaDescription   String?
+  metaKeywords      String?
+  titleEn           String?
+  contentHtmlEn     String?
+  metaTitleEn       String?
+  metaDescriptionEn String?
+  metaKeywordsEn    String?
+  publishedAt       DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  author            String   @default("Elif Ay Hair & Dent")
+  coverImageAlt     String?
+  coverImageAltEn   String?
+  titleAr           String?
+  contentHtmlAr     String?
+  metaTitleAr       String?
+  metaDescriptionAr String?
+  metaKeywordsAr    String?
+  coverImageAltAr   String?
 }

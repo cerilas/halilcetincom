@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { sessionId, url, referrer, duration, pageViewId } = body;
+    const { sessionId, url, referrer, duration, pageViewId, clinic: reqClinic } = body;
 
     // If duration and pageViewId are provided, this is an update (heartbeat/exit)
     if (pageViewId && duration !== undefined) {
@@ -24,8 +24,11 @@ export async function POST(req: NextRequest) {
     const country = req.headers.get("x-vercel-ip-country") || req.headers.get("cf-ipcountry") || "TR";
     const city = req.headers.get("x-vercel-ip-city") || req.headers.get("cf-ipcity") || "Istanbul";
 
+    const clinic = reqClinic || (url.includes("elifay") || url.includes("5173") ? "elifay" : "halilcetin");
+
     const pageView = await prisma.pageView.create({
       data: {
+        clinic,
         sessionId,
         url,
         referrer: referrer || null,

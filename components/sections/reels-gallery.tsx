@@ -7,7 +7,7 @@ export async function ReelsGallery({ content }: { content: SiteContent }) {
   let reels: any[] = [];
   try {
     reels = await prisma.reel.findMany({
-      where: { published: true },
+      where: { clinic: 'halilcetin', published: true },
       orderBy: { order: 'asc' },
     });
   } catch (error) {

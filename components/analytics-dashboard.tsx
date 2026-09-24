@@ -2,14 +2,18 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { getAnalyticsData } from "@/app/yonetim/actions";
-import { LineChart, Line, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar } from "recharts";
+import { LineChart, Line, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer } from "recharts";
 import { Users, Eye, Clock, MapPin, Loader2 } from "lucide-react";
-import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
+import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+import { SITES, type SiteId } from "@/lib/sites";
 import { cn } from "@/lib/utils";
 
 const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
-export function AnalyticsDashboard() {
+export function AnalyticsDashboard({ site = "halilcetin" }: { site?: string }) {
+  const activeSite = (site === "elifay" ? "elifay" : "halilcetin") as SiteId;
+  const siteConfig = SITES[activeSite] || SITES.halilcetin;
+
   const [days, setDays] = useState<number>(7);
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -17,50 +21,70 @@ export function AnalyticsDashboard() {
   useEffect(() => {
     let isMounted = true;
     setLoading(true);
-    getAnalyticsData(days).then(res => {
+    getAnalyticsData(days, activeSite).then((res) => {
       if (isMounted) {
-        setData(res);
+        setData(res || []);
+        setLoading(false);
+      }
+    }).catch(() => {
+      if (isMounted) {
+        setData([]);
         setLoading(false);
       }
     });
     return () => { isMounted = false; };
-  }, [days]);
+  }, [days, activeSite]);
 
   // Compute metrics
   const metrics = useMemo(() => {
     const totalVisits = data.length;
-    const uniqueSessions = new Set(data.map(d => d.sessionId)).size;
+    const uniqueSessions = new Set(data.map((d) => d.sessionId)).size;
     
-    // Average duration (only counting non-zero durations to be accurate, or all?)
-    const visitsWithDuration = data.filter(d => d.duration > 0);
+    const visitsWithDuration = data.filter((d) => d.duration > 0);
     const avgDuration = visitsWithDuration.length > 0 
       ? Math.floor(visitsWithDuration.reduce((acc, curr) => acc + curr.duration, 0) / visitsWithDuration.length)
       : 0;
 
     // Top pages
     const pageCounts = data.reduce((acc: any, curr) => {
-      const path = new URL(curr.url).pathname;
-      acc[path] = (acc[path] || 0) + 1;
+      try {
+        const path = new URL(curr.url).pathname;
+        acc[path] = (acc[path] || 0) + 1;
+      } catch {
+        const path = curr.url || "/";
+        acc[path] = (acc[path] || 0) + 1;
+      }
       return acc;
     }, {});
+
     const topPages = Object.entries(pageCounts)
       .map(([name, count]) => ({ name, count }))
-      .sort((a: any, b: any) => b.count - a.count)
+      .sort((a: any, b: any) => (b.count as number) - (a.count as number))
       .slice(0, 5);
 
-    // Chart Data (Group by Day)
-    const chartDataMap = data.reduce((acc: any, curr) => {
-      const date = new Date(curr.createdAt).toLocaleDateString('tr-TR', { month: 'short', day: 'numeric' });
-      if (!acc[date]) acc[date] = { date, visits: 0, unique: new Set() };
-      acc[date].visits += 1;
-      acc[date].unique.add(curr.sessionId);
-      return acc;
-    }, {});
-    
-    const chartData = Object.values(chartDataMap).map((d: any) => ({
-      date: d.date,
-      visits: d.visits,
-      unique: d.unique.size
+    // Group by Date for chart
+    const dateCounts: Record<string, { visits: number; sessions: Set<string> }> = {};
+    const now = new Date();
+    for (let i = days - 1; i >= 0; i--) {
+      const d = new Date(now);
+      d.setDate(d.getDate() - i);
+      const str = d.toLocaleDateString("tr-TR", { month: "short", day: "numeric" });
+      dateCounts[str] = { visits: 0, sessions: new Set() };
+    }
+
+    data.forEach((item) => {
+      const d = new Date(item.createdAt);
+      const str = d.toLocaleDateString("tr-TR", { month: "short", day: "numeric" });
+      if (dateCounts[str]) {
+        dateCounts[str].visits += 1;
+        dateCounts[str].sessions.add(item.sessionId);
+      }
+    });
+
+    const chartData = Object.entries(dateCounts).map(([date, val]) => ({
+      date,
+      visits: val.visits,
+      unique: val.sessions.size,
     }));
 
     // Top Countries
@@ -71,10 +95,10 @@ export function AnalyticsDashboard() {
     }, {});
     const topCountries = Object.entries(countryCounts)
       .map(([name, count]) => ({ name, count }))
-      .sort((a: any, b: any) => b.count - a.count);
+      .sort((a: any, b: any) => (b.count as number) - (a.count as number));
 
     return { totalVisits, uniqueSessions, avgDuration, topPages, chartData, topCountries };
-  }, [data]);
+  }, [data, days]);
 
   const formatDuration = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -85,10 +109,25 @@ export function AnalyticsDashboard() {
   return (
     <div className="flex flex-col gap-6">
       {/* Header & Filter */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <h1 className="text-3xl font-display">İstatistikler</h1>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-card border border-line p-4 sm:p-6 rounded-3xl shadow-sm">
+        <div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-display font-medium text-foreground">Trafik & Ziyaretçi Analizi</h1>
+            <span 
+              className="px-2.5 py-0.5 rounded-full text-xs font-semibold border"
+              style={{ 
+                backgroundColor: `${siteConfig.color}15`, 
+                color: siteConfig.color,
+                borderColor: `${siteConfig.color}30`
+              }}
+            >
+              {siteConfig.shortName}
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-muted mt-1">{siteConfig.name} ziyaretçi verileri ve performans</p>
+        </div>
         
-        <div className="flex bg-card border border-line p-1 rounded-xl overflow-x-auto w-full sm:w-auto max-w-full no-scrollbar">
+        <div className="flex bg-background border border-line p-1 rounded-xl overflow-x-auto w-full sm:w-auto max-w-full no-scrollbar">
           {[
             { label: "Bugün", value: 1 },
             { label: "3 Gün", value: 3 },
@@ -101,9 +140,9 @@ export function AnalyticsDashboard() {
               key={opt.value}
               onClick={() => setDays(opt.value)}
               className={cn(
-                "px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-all",
+                "px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap transition-all cursor-pointer",
                 days === opt.value
-                  ? "bg-background text-foreground shadow-sm ring-1 ring-line/50"
+                  ? "bg-card text-foreground shadow-sm ring-1 ring-line/50 font-semibold"
                   : "text-muted hover:text-foreground hover:bg-line/20"
               )}
             >
@@ -120,32 +159,32 @@ export function AnalyticsDashboard() {
       ) : (
         <>
           {/* KPI Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-card border border-line rounded-3xl p-6 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center shrink-0">
-                <Eye className="w-6 h-6" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6">
+            <div className="bg-card border border-line rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex items-center gap-3.5 sm:gap-4 shadow-sm">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <Eye className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <p className="text-sm text-muted">Toplam Ziyaret</p>
-                <p className="text-2xl font-bold">{metrics.totalVisits}</p>
+                <p className="text-xs sm:text-sm text-muted">Toplam Ziyaret</p>
+                <p className="text-xl sm:text-2xl font-bold text-foreground">{metrics.totalVisits}</p>
               </div>
             </div>
-            <div className="bg-card border border-line rounded-3xl p-6 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
-                <Users className="w-6 h-6" />
+            <div className="bg-card border border-line rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex items-center gap-3.5 sm:gap-4 shadow-sm">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
+                <Users className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <p className="text-sm text-muted">Tekil Ziyaretçi</p>
-                <p className="text-2xl font-bold">{metrics.uniqueSessions}</p>
+                <p className="text-xs sm:text-sm text-muted">Tekil Ziyaretçi</p>
+                <p className="text-xl sm:text-2xl font-bold text-foreground">{metrics.uniqueSessions}</p>
               </div>
             </div>
-            <div className="bg-card border border-line rounded-3xl p-6 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-green-500/10 text-green-500 flex items-center justify-center shrink-0">
-                <Clock className="w-6 h-6" />
+            <div className="bg-card border border-line rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex items-center gap-3.5 sm:gap-4 shadow-sm">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-green-500/10 text-green-500 flex items-center justify-center shrink-0">
+                <Clock className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <p className="text-sm text-muted">Ortalama Süre</p>
-                <p className="text-2xl font-bold">{formatDuration(metrics.avgDuration)}</p>
+                <p className="text-xs sm:text-sm text-muted">Ortalama Süre</p>
+                <p className="text-xl sm:text-2xl font-bold text-foreground">{formatDuration(metrics.avgDuration)}</p>
               </div>
             </div>
           </div>
@@ -153,13 +192,13 @@ export function AnalyticsDashboard() {
           {/* Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Main Chart */}
-            <div className="bg-card border border-line rounded-3xl p-6 lg:col-span-2">
-              <h2 className="text-lg font-medium mb-6">Trafik Grafiği</h2>
-              <div className="h-[300px] w-full">
+            <div className="bg-card border border-line rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:col-span-2 shadow-sm">
+              <h2 className="text-base sm:text-lg font-medium mb-4 sm:mb-6 text-foreground">Trafik Grafiği</h2>
+              <div className="h-[240px] sm:h-[300px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={metrics.chartData}>
-                    <XAxis dataKey="date" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                    <XAxis dataKey="date" stroke="#888888" fontSize={11} tickLine={false} axisLine={false} />
+                    <YAxis stroke="#888888" fontSize={11} tickLine={false} axisLine={false} />
                     <RechartsTooltip 
                       contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)', borderRadius: '12px' }}
                       itemStyle={{ color: 'var(--foreground)' }}
@@ -172,40 +211,42 @@ export function AnalyticsDashboard() {
             </div>
 
             {/* Top Pages */}
-            <div className="bg-card border border-line rounded-3xl p-6">
-              <h2 className="text-lg font-medium mb-6">En Çok Ziyaret Edilenler</h2>
-              <div className="space-y-4">
+            <div className="bg-card border border-line rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm">
+              <h2 className="text-base sm:text-lg font-medium mb-4 sm:mb-6 text-foreground">En Çok Ziyaret Edilen Sayfalar</h2>
+              <div className="space-y-3 sm:space-y-4">
                 {metrics.topPages.map((page, i) => (
-                  <div key={i} className="flex items-center justify-between">
-                    <span className="text-sm truncate max-w-[200px]" title={page.name}>{page.name === "/" ? "/ (Anasayfa)" : page.name}</span>
-                    <span className="text-sm font-medium bg-line/30 px-2 py-1 rounded-md">{page.count as number}</span>
+                  <div key={i} className="flex items-center justify-between gap-2 border-b border-line/40 pb-2.5 last:border-0 last:pb-0">
+                    <span className="text-xs sm:text-sm truncate max-w-[180px] sm:max-w-[200px] text-foreground" title={page.name}>
+                      {page.name === "/" ? "/ (Anasayfa)" : page.name}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold bg-line/40 px-2.5 py-1 rounded-md shrink-0">{page.count as number}</span>
                   </div>
                 ))}
                 {metrics.topPages.length === 0 && (
-                  <p className="text-muted text-sm">Henüz veri yok.</p>
+                  <p className="text-muted text-xs sm:text-sm">Bu klinik için henüz ziyaret kaydı bulunmuyor.</p>
                 )}
               </div>
             </div>
           </div>
 
           {/* Location / Map Row */}
-          <div className="bg-card border border-line rounded-3xl p-6 flex flex-col md:flex-row gap-6">
+          <div className="bg-card border border-line rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col md:flex-row gap-6 shadow-sm">
             <div className="flex-1">
-              <h2 className="text-lg font-medium mb-6 flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-medium mb-4 sm:mb-6 flex items-center gap-2 text-foreground">
                 <MapPin className="w-5 h-5 text-gold" /> Konuma Göre Ziyaretler
               </h2>
-              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2">
+              <div className="space-y-3 sm:space-y-4 max-h-[300px] overflow-y-auto pr-2">
                 {metrics.topCountries.map((country, i) => (
                   <div key={i} className="flex items-center justify-between border-b border-line/50 pb-2 last:border-0">
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs bg-line/50 w-6 h-6 flex items-center justify-center rounded-full">{i + 1}</span>
-                      <span className="text-sm">{country.name}</span>
+                    <div className="flex items-center gap-2.5 sm:gap-3">
+                      <span className="text-xs bg-line/50 w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded-full font-medium">{i + 1}</span>
+                      <span className="text-xs sm:text-sm font-medium text-foreground">{country.name}</span>
                     </div>
-                    <span className="text-sm font-medium">{country.count as number}</span>
+                    <span className="text-xs sm:text-sm font-semibold">{country.count as number}</span>
                   </div>
                 ))}
                 {metrics.topCountries.length === 0 && (
-                  <p className="text-muted text-sm">Henüz veri yok.</p>
+                  <p className="text-muted text-xs sm:text-sm">Henüz veri yok.</p>
                 )}
               </div>
             </div>
