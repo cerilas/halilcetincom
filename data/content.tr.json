@@ -12,26 +12,38 @@
     "doctorTitle": "Saç Ekimi ve Medikal Estetik"
   },
   "seo": {
-    "title": "Halil Çetin Hair Transplant | Gaziantep Saç Ekimi Kliniği",
-    "description": "Gaziantep'te doğal saç çizgisi odaklı FUE, DHI ve Safir FUE saç ekimi. En iyi Gaziantep saç ekim uzmanı Halil Çetin ile kişiye özel planlama ve kalıcı sonuçlar.",
+    "title": "Gaziantep Saç Ekimi | Safir FUE, DHI & Gold Tekniği — Uzman Halil Çetin",
+    "description": "Gaziantep Şehitkamil'de 24+ yıl deneyim ve 21.000+ başarılı operasyonla doğal saç çizgisi odaklı Safir FUE, DHI (Choi Pen), Gold, Tıraşsız Saç, Sakal ve Kaş Ekimi. Kahramanmaraş, Şanlıurfa, Kilis, Adıyaman, Hatay ve Adana'dan günübirlik VIP ulaşım ve ücretsiz greft analizi.",
     "keywords": [
-      "saç ekimi gaziantep",
-      "en iyi saç ekim kliniği",
-      "en iyi gaziantep saç ekim uzmanı",
-      "halil çetin saç ekimi",
+      "gaziantep saç ekimi",
       "gaziantep saç ekim merkezi",
-      "fue saç ekimi",
-      "dhi saç ekimi",
-      "safir fue"
+      "gaziantep en iyi saç ekim uzmanı",
+      "halil çetin saç ekimi",
+      "gaziantep safir fue saç ekimi",
+      "gaziantep dhi saç ekimi",
+      "gold saç ekimi gaziantep",
+      "gaziantep saç ekimi fiyatları 2026",
+      "tıraşsız saç ekimi gaziantep",
+      "gaziantep sakal ekimi",
+      "gaziantep kaş ekimi",
+      "kadınlarda saç ekimi gaziantep",
+      "şehitkamil saç ekimi",
+      "şahinbey saç ekimi",
+      "kahramanmaraş saç ekimi",
+      "şanlıurfa saç ekimi",
+      "kilis saç ekimi",
+      "adıyaman saç ekimi",
+      "osmaniye saç ekimi",
+      "hatay saç ekimi"
     ]
   },
   "hero": {
-    "eyebrow": "Gaziantep · Premium Saç Ekimi",
-    "title": "Yüzünüze ait bir",
-    "italic": "saç çizgisi.",
-    "subtitle": "Teknolojik planlama, cerrahi hassasiyet ve doğal yoğunluk. Abartısız, ölçülebilir, kalıcı.",
-    "primaryCta": "Ücretsiz analiz",
-    "secondaryCta": "Sonuçları incele"
+    "eyebrow": "Şehitkamil · Gaziantep VIP Saç Ekim Merkezi",
+    "title": "Gaziantep Saç Ekimi:",
+    "italic": "Yüzünüze Ait Doğal Saç Çizgisi.",
+    "subtitle": "24 yılı aşkın klinik deneyim ve 21.000+ vaka tecrübesiyle Safir FUE, DHI (Choi Kalem), Gold ve Tıraşsız Saç Ekimi. Gaziantep ve çevre illerden gelen misafirlerimiz için altın oran planlama ve 12 ay uzman takibi.",
+    "primaryCta": "Ücretsiz Greft Analizi",
+    "secondaryCta": "Sonuçları İncele"
   },
   "stats": [
     {
@@ -61,50 +73,252 @@
   ],
   "treatments": [
     {
-      "id": "fue",
-      "slug": "fue-sac-ekimi",
-      "title": "FUE Saç Ekimi",
-      "image": "/protocols/dogal-sac-cizgisi-tasarimi-fue.jpg",
-      "excerpt": "Mikro motor ile folikül bazlı alım. İz bırakmayan, doğal yönelimli ekim.",
-      "description": "Gaziantep FUE saç ekimi merkezimizde uyguladığımız bu teknik, greftlerin tek tek mikro motorlar ile donör bölgeden alınarak ekilmesi işlemidir. Doğal saç çizgisi tasarımı ve kişiye özel yoğunluk planlaması ile kalıcı, estetik ve ağrısız sonuçlar sunuyoruz. Saç Ekim Uzmanı Halil Çetin liderliğinde, donör alanınızı koruyarak en yüksek greft sayısına güvenli bir şekilde ulaşıyor ve saç dökülmesi probleminize ömür boyu kalıcı bir çözüm getiriyoruz.",
-      "grafts": "2.500 – 4.500 greft",
+      "id": "safir",
+      "slug": "safir-fue",
+      "title": "Safir FUE Saç Ekimi",
+      "metaTitle": "Gaziantep Safir FUE Saç Ekimi | Gerçek Safir Uç & 2026 Fiyatları",
+      "metaDescription": "Gaziantep Safir FUE saç ekimi kliniğimizde gerçek safir kristal bıçaklarla tek seansta 3.000–5.500 greft yüksek yoğunluk, minimum ödem ve 8–10 günde hızlı iyileşme.",
+      "image": "/protocols/gaziantep-safir-fue-sac-ekimi-ucu.jpg",
+      "imageAlt": "Gaziantep Safir FUE Saç Ekimi Operasyonu ve Gerçek Safir Kristal Uç",
+      "excerpt": "Gerçek safir kristal V-uçlarla mikroskobik kanal açımı. Maksimum greft yoğunluğu ve minimum doku ödemi.",
+      "description": "Gaziantep Safir FUE saç ekimi merkezimizde klasik çelik slitler yerine gerçek safir cevherinden üretilmiş 1.0–1.3 mm pürüzsüz kristal uçlar kullanılır. Geniş açıklıklarda (Norwood 3–6) santimetrekare başına en yüksek doğal yoğunluğu ve hızlı kabuk dökümünü sağlar.",
+      "grafts": "3.000 – 5.500 greft",
       "duration": "6 – 8 saat",
-      "contentHtml": "\n    <h2>FUE Saç Ekimi Nedir?</h2>\n    <p>FUE (Follicular Unit Extraction), saç ekimi dünyasında en çok bilinen ve uygulanan, minimal invaziv bir saç restorasyon yöntemidir. Gaziantep ve tüm dünyada altın standart kabul edilen bu yöntemde, donör bölgedeki saç kökleri özel mikro motor uçlarıyla tek tek, etrafındaki dokuya zarar vermeden toplanır.</p>\n    \n    <h3>FUE Tekniğinin Avantajları</h3>\n    <ul>\n      <li><strong>İz Bırakmaz:</strong> Klasik FUT yönteminin aksine deride kesi yapılmaz, dolayısıyla operasyon sonrasında ensede dikiş izi kalmaz.</li>\n      <li><strong>Hızlı İyileşme:</strong> Minimal doku hasarı sayesinde günlük hayata dönüş son derece hızlıdır.</li>\n      <li><strong>Yüksek Greft Sayısı:</strong> Tek seansta 4.500 ile 5.000 grefte kadar (yaklaşık 10.000 - 12.500 saç teli) ekim yapma imkanı sunar.</li>\n      <li><strong>Doğal Sonuçlar:</strong> Alınan kökler, dökülme bölgesinde açılan mikro kanallara doğal saç çıkış yönüne uygun olarak yerleştirilir.</li>\n    </ul>\n\n    <h3>Halil Çetin Farkıyla FUE</h3>\n    <p>Saç Ekim Uzmanı Halil Çetin ve ekibi, FUE operasyonlarında greftlerin canlı kalma süresini maksimize eden özel solüsyonlar kullanır. Hastanın ön saç çizgisi tamamen <strong>altın oran</strong> prensiplerine göre kişiye özel tasarlanır. Asimetrik çizimler veya tek tip \"fabrika üretimi\" saç çizgilerinden kesinlikle kaçınılarak, kişinin yaşına ve yüz anatomisine en uygun profil elde edilir.</p>\n  "
+      "recovery": "8 – 10 günde kabuk dökümü",
+      "anesthesia": "Konforlu Lokal Anestezi",
+      "contentHtml": "\n      <h2>Gaziantep Safir FUE Saç Ekimi Nedir?</h2>\n      <p><strong>Safir FUE (Sapphire FUE)</strong>, saç köklerinin yerleştirileceği mikro kanalların geleneksel metal bıçaklar yerine sentetik olmayan, doğadan elde edilip medikal formda işlenmiş <strong>gerçek safir kristal uçlarla</strong> açıldığı ileri mikro-cerrahi saç ekimi protokolüdür. Gaziantep Şehitkamil'deki VIP kliniğimizde <a href=\"/halil-cetin-kimdir\">Saç Ekim Uzmanı Halil Çetin</a> liderliğinde uygulanan bu yöntem, özellikle ön saç çizgisi gerilemesi ve tepe (vertex) açıklığı birlikte görülen hastalarda altın standarttır.</p>\n\n      <h2>Safir Kristal Uçların Klasik Çelik Uçlara Göre Tıbbi Farkı</h2>\n      <p>Klasik çelik slitler düz (U tipi) kesi oluştururken birkaç yüz kanaldan sonra mikro düzeyde körelerek doku travmasını artırabilir. Safir kristal bıçaklar ise üç boyutlu <strong>V-formlu</strong> uç yapısına ve pürüzsüz antibakteriyel yüzeye sahiptir:</p>\n      <ul>\n        <li><strong>Santimetrekarede Yüksek Yoğunluk (55–70 Greft/cm²):</strong> 1.0 mm, 1.1 mm ve 1.3 mm çapındaki safir uçlar, greft kalınlığına birebir eşleştirilerek kanalların birbirine çok daha yakın açılmasına olanak tanır.</li>\n        <li><strong>Doğal 40°–45° Çıkış Açısı:</strong> Ön saç çizgisinde çim adam görünümünü önleyen doğal yatay açı ve şakak geçişleri milimetrik olarak korunur.</li>\n        <li><strong>Minimum Ödem ve Kanama:</strong> Tumescent sıvı ihtiyacı azaldığı için operasyon sonrası alın ve göz çevresinde şişlik riski minimuma iner.</li>\n        <li><strong>Tek Kullanımlık Steril Protokol:</strong> Her hastamız için kapalı pakette yeni safir uç açılır ve işlem sonunda imha edilir.</li>\n      </ul>\n\n      <h2>Safir FUE Operasyon Aşamaları ve İyileşme Takvimi</h2>\n      <p>Sabah 08:30'da trikolojik donör analizi ve lazer destekli altın oran çizimi ile başlayan işlem ortalama 6–8 saat sürer. Donör bölgeden homojen olarak toplanan tekli greftler ön hatta, ikili ve üçlü greftler ise orta ve tepe bölgesine yerleştirilir. İlk klinik yıkamanız 24–48 saat sonra kliniğimizde gerçekleştirilir; 9–10. günde kabuk dökümü tamamlanır. Kendi greft ihtiyacınızı öğrenmek için <a href=\"/sac-ekimi-fiyatlari\">Gaziantep Saç Ekimi Fiyatları ve Greft Hesaplama</a> aracımızı kullanabilirsiniz.</p>\n    ",
+      "faqs": [
+        {
+          "question": "Gaziantep Safir FUE saç ekiminde tek seansta kaç greft ekilebilir?",
+          "answer": "Donör bölge yoğunluğunuz elverdiğinde tek seansta donör alanı yıpratmadan 3.000 ile 5.500 greft (yaklaşık 8.000–13.500 saç teli) güvenle nakledilebilmektedir."
+        },
+        {
+          "question": "Safir FUE mi yoksa DHI saç ekimi mi benim için daha uygun?",
+          "answer": "Geniş alın ve tepe açıklığında tek seansta maksimum greft kapaması için Safir FUE; mevcut saçların arasına tıraşsız sıklaştırma için DHI Choi Kalem tekniği tercih edilir. Bazı vakalarda ön hatta DHI, arka bölgelere Safir FUE hibrit olarak uygulanır."
+        },
+        {
+          "question": "Safir FUE sonrası iz kalır mı ve iyileşme kaç gün sürer?",
+          "answer": "Safir uçlar mikroskobik V-kanallar açtığı için gözle görülür hiçbir kesi veya dikiş izi kalmaz. 8–10. günde özel yıkama ile kabuklar tamamen dökülür."
+        },
+        {
+          "question": "Çevre illerden (Kahramanmaraş, Şanlıurfa, Kilis, Hatay) günübirlik Safir FUE yaptırabilir miyim?",
+          "answer": "Evet. Sabah başlayan Safir FUE operasyonunuz akşam 16:30–17:00 civarında tamamlanır ve kendi aracınızla veya refakatçinizle aynı gün evinize dönebilirsiniz."
+        }
+      ]
     },
     {
       "id": "dhi",
       "slug": "dhi-sac-ekimi",
-      "title": "DHI Saç Ekimi",
+      "title": "DHI Saç Ekimi (Choi Kalem Tekniği)",
+      "metaTitle": "Gaziantep DHI Saç Ekimi (Choi Pen) | Sıklaştırma & Tıraşsız Ekim",
+      "metaDescription": "Gaziantep DHI saç ekimi (Choi Implanter kalem tekniği) ile önceden kanal açmadan doğrudan saç kökü nakli. Mevcut saçları koruyan sıklaştırma ve hızlı iyileşme.",
       "image": "/protocols/gaziantep-dhi-sac-ekimi-tepe-bolgesi-sonuclari.jpg",
-      "excerpt": "Choi implanter ile kanal açmadan ekim. Daha kontrollü açı ve yoğunluk.",
-      "description": "DHI (Direct Hair Implantation) saç ekimi, özel Choi kalemleri kullanılarak saç köklerinin kanal açılmadan doğrudan cilt altına yerleştirildiği yenilikçi bir yöntemdir. Özellikle Gaziantep'te tıraşsız saç ekimi ve mevcut saç aralarına sıklaştırma arayan hastalarımız için idealdir. Bu teknik, saç kökünün açısını ve yönünü mükemmel bir şekilde kontrol etmemizi sağlayarak, tamamen doğal bir görünüm elde etmemize olanak tanır. Doku hasarı minimum olduğu için iyileşme süreci oldukça hızlıdır.",
-      "grafts": "2.000 – 3.500 greft",
+      "imageAlt": "Gaziantep DHI Saç Ekimi Choi Kalem Tekniği Tepe ve Ön Hat Sonuçları",
+      "excerpt": "Choi implanter kalemlerle önceden kanal açmadan tek adımda doğrudan ekim. Mevcut saç aralarında kusursuz sıklaştırma.",
+      "description": "DHI (Direct Hair Implantation) saç ekimi, 0.6–0.9 mm silindirik Choi medikal kalemleri kullanılarak kanal açma ve kök yerleştirme işleminin tek hamlede yapıldığı yüksek hassasiyetli tekniktir. Gaziantep'te mevcut saçlarını koruyarak yoğunluk artırmak ve tıraşsız ekim yaptırmak isteyen hastalarımız için idealdir.",
+      "grafts": "1.800 – 3.800 greft",
       "duration": "7 – 9 saat",
-      "contentHtml": "\n    <h2>DHI Saç Ekimi (Doğrudan Saç Ekimi) Nedir?</h2>\n    <p>DHI (Direct Hair Implantation), saç ekim teknolojisinde gelinen en son noktalardan biridir. Bu teknikte <strong>Choi Pen</strong> (Choi Kalemi) adı verilen özel medikal kalemler kullanılır. En büyük özelliği, kanal açma ve saç kökünü yerleştirme işleminin aynı anda yapılmasına olanak tanımasıdır.</p>\n    \n    <h3>Neden DHI Tekniğini Tercih Etmelisiniz?</h3>\n    <ul>\n      <li><strong>Tıraşsız Saç Ekimi İmkanı:</strong> Özellikle kadınlar veya saçlarını tamamen kestirmek istemeyen yöneticiler/profesyoneller için idealdir. Sadece donör bölgenin tıraş edilmesi veya tamamen tıraşsız ekim seçenekleri sunulur.</li>\n      <li><strong>Yüksek Sıklık (Yoğunluk):</strong> İnce uçlu Choi kalemleri sayesinde saç kökleri birbirine çok daha yakın ekilebilir, bu da dar alanlarda mükemmel yoğunluk sağlar.</li>\n      <li><strong>Minimum Travma ve Kanama:</strong> Önceden kanal açılmadığı için derideki tahribat minimum düzeydedir. İyileşme süreci çok daha hızlıdır.</li>\n    </ul>\n\n    <h3>İşlem Süreci ve Güvenilirlik</h3>\n    <p>DHI tekniği, diğer yöntemlere göre çok daha yüksek bir el becerisi, tecrübe ve ekip koordinasyonu gerektirir. Halil Çetin ve uzman ekibi, 24 yıllık tecrübesiyle DHI operasyonlarını sıfır hata toleransıyla yürütür. Ekim sonrası saçların tutunma oranı (survival rate) %98'in üzerindedir.</p>\n  ",
-      "imageAlt": "Gaziantep DHI Saç Ekimi Tepe Bölgesi Öncesi ve Sonrası Sonuçları"
+      "recovery": "7 – 9 günde hızlı iyileşme",
+      "anesthesia": "Konforlu Lokal Anestezi",
+      "contentHtml": "\n      <h2>DHI Saç Ekimi (Direct Hair Implantation) Nasıl Çalışır?</h2>\n      <p><strong>DHI saç ekimi</strong>, donör bölgeden tek tek toplanan saç foliküllerinin özel içi boş iğneli <strong>Choi Implanter Pen</strong> (Choi Kalemi) içerisine yerleştirilerek, deride önceden kesi/kanal açılmaksızın doğrudan cilt altına 40–45 derecelik doğal açıyla transfer edildiği ileri mikro-ekim tekniğidir.</p>\n\n      <h2>Gaziantep Kliniğimizde DHI Tekniğinin Öne Çıkan Avantajları</h2>\n      <ul>\n        <li><strong>Mevcut Saç Köklerine Sıfır Zarar:</strong> Seyrelmiş ancak tamamen dökülmemiş alanlara girerken mevcut sağlıklı köklerin kesilme riskini ortadan kaldırır.</li>\n        <li><strong>360° Açı, Yön ve Derinlik Kontrolü:</strong> Tepe (vertex) bölgesindeki girdap dönüşleri ve şakak kıvrımları Choi kalemiyle birebir taklit edilir.</li>\n        <li><strong>Maksimum Greft Sağkalımı (%98+):</strong> Köklerin vücut dışında bekleme süresi kısalır ve mekanik ezilme olmadan kök yuvasına bırakılır.</li>\n        <li><strong>Tıraşsız Ekim Uyumu:</strong> Alıcı bölge tıraş edilmeden uzun saçların arasına doğrudan sıklaştırma yapılmasına imkan tanır (<a href=\"/tedaviler/tirassiz-sac-ekimi\">Tıraşsız Saç Ekimi</a>).</li>\n      </ul>\n\n      <h2>Kimler DHI Saç Ekimi İçin İdeal Adaydır?</h2>\n      <p>Ön saç çizgisi tasarımı ve şakak restorasyonu isteyenler, tepe veya orta hatta seyrelme yaşayanlar, <a href=\"/tedaviler/kadinlarda-sac-ekimi\">kadın tipi saç dökülmesi</a> bulunan hastalar ve sosyal hayatına en kısa sürede dönmek isteyen yöneticiler için DHI en doğru protokoldür. Operasyon esnasında aynı anda 4–6 farklı çapta Choi kalemi koordineli ekip tarafından kullanılır.</p>\n    ",
+      "faqs": [
+        {
+          "question": "DHI saç ekimi neden Safir FUE'den biraz daha uzun sürer?",
+          "answer": "Her bir greft mikroskop altında tek tek Choi implanter kalem uçlarına yüklendiği ve tek tek yerleştirildiği için yüksek el hassasiyeti ve 4–6 kişilik deneyimli Choi ekibi gerektirir; işlem 7–9 saat sürer."
+        },
+        {
+          "question": "DHI tekniğinde saçları tamamen kazıtmak zorunlu mu?",
+          "answer": "Hayır. Ekim yapılacak üst bölge hiç tıraş edilmeden mevcut saçlarınızın arasına DHI kalemleriyle sıklaştırma yapılabilir."
+        },
+        {
+          "question": "DHI saç ekimi fiyatları 2026 yılında neden farklıdır?",
+          "answer": "Operasyonda kullanılan tek kullanımlık orijinal Choi implanter uçlarının maliyeti ve daha kalabalık uzman ekip gereksinimi nedeniyle Safir FUE'ye göre küçük bir protokol farkı bulunur."
+        },
+        {
+          "question": "Tepe (vertex) bölgesinde DHI başarılı mıdır?",
+          "answer": "Tepe bölgesinde saçlar gül (girdap) şeklinde 360 derece döner. Choi kalemi saçın çıkış yönünü tam kontrol ettiği için tepe sıklaştırmalarında çok doğal sonuç verir."
+        }
+      ]
     },
     {
-      "id": "safir",
-      "slug": "safir-fue",
-      "title": "Safir FUE",
-      "image": "/protocols/gaziantep-safir-fue-sac-ekimi-ucu.jpg",
-      "excerpt": "Safir uçlu kanallar. Daha ince kesi, daha hızlı iyileşme yüzeyi.",
-      "description": "Safir FUE saç ekimi, klasik metal uçlar yerine gerçek safir cevherinden üretilen pürüzsüz ve ultra keskin uçların kullanıldığı premium bir işlemdir. Gaziantep saç ekimi kliniğimizde uygulanan bu gelişmiş yöntemle, doku travması en aza indirilir ve mikro kanallar saç köküne tam uyumlu olarak mikroskobik boyutta açılır. Daha sık, gür ve doğal saçlara çok daha hızlı bir iyileşme süreciyle kavuşmanızı sağlayan Safir FUE, son derece konforlu bir operasyon deneyimi sunar.",
-      "grafts": "3.000 – 5.000 greft",
+      "id": "gold",
+      "slug": "gold-sac-ekimi",
+      "title": "Gold Saç Ekimi (Altın Uçlu FUE)",
+      "metaTitle": "Gaziantep Gold Saç Ekimi | Biyouyumlu Altın Uçlu VIP Protokol",
+      "metaDescription": "Gaziantep'te Halil Çetin uzmanlığıyla Gold Saç Ekimi: 24 ayar biyouyumlu altın alaşım mikro uçlarla sıfır alerjik reaksiyon, minimum doku travması ve hızlı iyileşme.",
+      "image": "/gold-fue-instrument-compressed.jpg",
+      "imageAlt": "Gaziantep Gold Saç Ekimi Altın Uçlu Mikro Cerrahi Enstrümanlar",
+      "excerpt": "Biyouyumlu altın alaşımlı mikro uçlarla sıfır metal reaksiyonu, minimum kızarıklık ve VIP konforlu iyileşme.",
+      "description": "Gold Saç Ekimi, insan dokusuyla en yüksek biyouyumluluğa sahip altın kaplama/alaşım mikro-cerrahi uçların kullanıldığı üst segment VIP saç restorasyon protokolüdür. Özellikle hassas cilt yapısına veya nikel/çelik hassasiyetine sahip hastalarda kızarıklık ve ödemi en aza indirir.",
+      "grafts": "2.500 – 5.000 greft",
       "duration": "6 – 8 saat",
-      "contentHtml": "\n    <h2>Safir FUE (Sapphire FUE) Nedir?</h2>\n    <p>Safir FUE, klasik FUE yönteminin çok daha yenilikçi ve doku dostu bir versiyonudur. Ekim yapılacak alana kanallar (yuvalar) açılırken geleneksel çelik slitler yerine, gerçek doğal <strong>safir taşından</strong> üretilen çok keskin ve pürüzsüz uçlar kullanılır.</p>\n    \n    <h3>Safir FUE'nin Tıbbi Avantajları</h3>\n    <ul>\n      <li><strong>Daha Pürüzsüz Kanallar:</strong> Safir bıçakların antibakteriyel yüzeyi ve V şeklindeki yapısı sayesinde ciltte çok daha küçük ve kusursuz kanallar açılır.</li>\n      <li><strong>Köklerin Daha İyi Tutunması:</strong> Kanallar, saç köklerinin boyutuna birebir uygun açıldığı için greftlerin (köklerin) yerinden oynaması veya açılarının bozulması riski ortadan kalkar.</li>\n      <li><strong>Daha Sıkı ve Yoğun Ekim:</strong> Uçların inceliği sayesinde, santimetrekare başına düşen saç kökü sayısı artırılabilir.</li>\n      <li><strong>Daha Az Ödem:</strong> Klasik yöntemlere kıyasla kafa derisine çok daha az sıvı enjekte edilir ve doku travması azaldığı için operasyon sonrası şişlik (ödem) minimum seviyede kalır.</li>\n    </ul>\n\n    <h3>Safir FUE ile Doğallığın Zirvesi</h3>\n    <p>Kliniğimizde Safir FUE tekniği, özellikle alın bölgesi ve tepe bölgelerinde geniş açıklığı olan hastalarımız için birinci tercih olmaktadır. Halil Çetin Hair Transplant kliniğinde, uluslararası ISHRS standartlarına uygun olarak en kaliteli safir uçlar sadece tek bir hasta için kullanılıp imha edilmektedir.</p>\n  ",
-      "imageAlt": "Gaziantep Safir FUE Saç Ekimi Operasyonu ve Kullanılan Gerçek Safir Uç"
+      "recovery": "6 – 8 günde ultra hızlı iyileşme",
+      "anesthesia": "Konforlu Lokal Anestezi",
+      "contentHtml": "\n      <h2>Gold Saç Ekimi Nedir ve Neden Fark Yaratır?</h2>\n      <p><strong>Gold Saç Ekimi</strong>, Gaziantep'te <a href=\"/halil-cetin-kimdir\">Uzman Halil Çetin</a>'in 24 yıllık klinik tecrübesiyle geliştirdiği ve uyguladığı premium mikro-cerrahi protokoldür. Altın (Au), tıpta insan vücudunun yabancı madde olarak algılamadığı ve inflamatuar (iltihabi) yanıt oluşturmadığı en biyouyumlu elementtir. Greft alımı ve mikro kanal aşamalarında kullanılan altın alaşımlı uçlar, cilt dokusunun savunma reaksiyonunu minimumda tutar.</p>\n\n      <h2>Gold Protokolünün Klinik Avantajları</h2>\n      <ul>\n        <li><strong>Maksimum Biyouyumluluk ve Sıfır Metal Alerjisi:</strong> Nikel ve standart cerrahi çeliğe karşı hassasiyeti olan veya açık tenli, çabuk kızaran ciltlerde operasyon sonrası pembeleşme süresini belirgin şekilde kısaltır.</li>\n        <li><strong>Hücresel Canlılığı Koruyan Soğuk Solüsyon Zinciri:</strong> Toplanan greftler ATP destekli özel hipotermik solüsyonlarda bekletilerek %99'a varan tutunma oranı hedeflenir.</li>\n        <li><strong>Altın Oran Lazer Saç Çizgisi Tasarımı:</strong> Yüz kasları (frontalis kası sınırı), alın genişliği ve yaş projeksiyonuna göre simetrik olmayan doğal mikro-girintili ön hat tasarlanır.</li>\n        <li><strong>6–8 Günde Sosyal Hayata Dönüş:</strong> Mikro-ödem ve kabuklanma klasik tekniklere göre %30 daha hızlı geriler.</li>\n      </ul>\n\n      <h2>VIP Hasta Deneyimi ve 12 Ay Takip</h2>\n      <p>Gold Saç Ekimi protokolümüz; işlem öncesi detaylı dijital dermatoskopi analizini, operasyon sonrası medikal bakım kitini, ilk klinik yıkamayı ve 12 ay boyunca PRP/mezoterapi planlaması dahil birebir uzman takibini kapsar. Kişisel planlamanız için <a href=\"/randevu\">online randevu</a> oluşturabilirsiniz.</p>\n    ",
+      "faqs": [
+        {
+          "question": "Gold Saç Ekimi kimler için özellikle tavsiye edilir?",
+          "answer": "Açık tenli veya hassas kafa derisine sahip olan, operasyon sonrası kızarıklık ve kabuklanma sürecini en kısa sürede atlatıp iş/sosyal hayatına dönmek isteyen hastalarımız için idealdir."
+        },
+        {
+          "question": "Gold Saç Ekimi ile Safir FUE arasındaki fark nedir?",
+          "answer": "Safir FUE kristal safir bıçaklar kullanırken, Gold protokolünde biyouyumlu altın kaplama mikro-cerrahi uçlar ve özel hücresel greft koruma solüsyonları kombine edilir."
+        },
+        {
+          "question": "Tek seansta 4.500–5.000 greft Gold tekniğiyle ekilebilir mi?",
+          "answer": "Evet, donör kapasitesi uygun hastalarda tek seansta 5.000 grefte kadar yüksek yoğunluklu ekim yapılabilmektedir."
+        }
+      ]
+    },
+    {
+      "id": "unshaven",
+      "slug": "tirassiz-sac-ekimi",
+      "title": "Tıraşsız Saç Ekimi",
+      "metaTitle": "Gaziantep Tıraşsız Saç Ekimi | Saç Kesmeden Gizli DHI & FUE",
+      "metaDescription": "Gaziantep tıraşsız saç ekimi ile saçlarınızı kazıtmadan iş ve sosyal hayatınıza ara vermeden doğal sıklaştırma. Kadınlar, yöneticiler ve kamu çalışanları için ideal.",
+      "image": "/protocols/dhi-choi-pen.jpg",
+      "imageAlt": "Gaziantep Tıraşsız Saç Ekimi Uygulaması ve Gizli Donör Pencere Tekniği",
+      "excerpt": "Saçlarınızı sıfıra vurdurmadan gizli donör penceresi ve DHI kalemlerle dışarıdan fark edilmeyen saç ekimi.",
+      "description": "Tıraşsız saç ekimi, saçlarını tamamen kestirmek istemeyen iş insanları, kamu görevlileri, ekran önü çalışanlar ve kadın hastalar için uyguladığımız kamufle saç restorasyon yöntemidir. Ensede üst saçların örttüğü gizli bir pencereden alınan kökler, uzun saçların arasına DHI Choi kalemleriyle yerleştirilir.",
+      "grafts": "1.500 – 3.000 greft",
+      "duration": "6 – 8 saat",
+      "recovery": "5 – 7 günde kamufle iyileşme",
+      "anesthesia": "Konforlu Lokal Anestezi",
+      "contentHtml": "\n      <h2>Gaziantep Tıraşsız Saç Ekimi Nasıl Yapılır?</h2>\n      <p>Birçok kişi saç ekimi yaptırmak istemesine rağmen saçlarının tamamen sıfıra vurulması ve haftalarca operasyon görüntüsüyle dolaşma endişesi nedeniyle tedavisini erteler. Gaziantep kliniğimizde uyguladığımız <strong>Tıraşsız Saç Ekimi (Unshaven DHI/FUE)</strong> protokolü bu engeli tamamen ortadan kaldırır.</p>\n\n      <h2>Üç Farklı Tıraşsız Ekim Yöntemi</h2>\n      <ul>\n        <li><strong>Gizli Pencere (Window) Tıraşsız Ekim:</strong> Ense bölgesinde yalnızca üstteki uzun saçların tamamen kapatacağı dar yatay bir şerit tıraş edilir. Üst saçlar bırakıldığında donör alan dışarıdan kesinlikle görünmez; alıcı bölgeye ise hiç tıraş yapılmaz.</li>\n        <li><strong>Alıcı Bölge Tıraşsız Sıklaştırma:</strong> Kısa saç kullanan erkek hastalarda ense kademeli fade (geçişli) kesilirken üstteki mevcut saçlar kesilmeden aralarına <a href=\"/tedaviler/dhi-sac-ekimi\">DHI Choi kalemleriyle</a> yoğunlaştırma yapılır.</li>\n        <li><strong>Tamamen Tıraşsız Uzun Saç FUE (Long Hair):</strong> Seçili 1.000–1.500 greftlik ön hat ve şakak revizyonlarında hiçbir bölge tıraş edilmeden kök alımı ve ekimi gerçekleştirilir.</li>\n      </ul>\n\n      <h2>Tıraşsız Saç Ekiminin Avantajları</h2>\n      <p>Mevcut uzun saçlarınız ekim yapılan alanı doğal şekilde kamufle ettiği için operasyondan 3–4 gün sonra sosyal çevreniz işlem yaptırdığınızı fark etmeden işinize dönebilirsiniz. Uygunluğunuzu öğrenmek için WhatsApp üzerinden fotoğraflarınızı göndererek ücretsiz ön değerlendirme alabilirsiniz.</p>\n    ",
+      "faqs": [
+        {
+          "question": "Tıraşsız saç ekimi herkese yapılabilir mi?",
+          "answer": "Genellikle 1.500 ile 3.000 greft aralığında ön hat, şakak veya tepe/orta hat sıklaştırması gereken hastalarda mükemmel sonuç verir. Tam kellik (Norwood 6–7 ve 5.000+ greft) vakalarında hijyen ve maksimum greft için tam tıraşlı Safir FUE önerilir."
+        },
+        {
+          "question": "Tıraşsız saç ekimi sonrası yıkama zor mudur?",
+          "answer": "Hayır. İlk yıkamanız kliniğimizde yapılır ve uzun saçlarınızı karıştırmadan köpük losyonla nasıl nazikçe yıkayacağınız uygulamalı olarak gösterilir."
+        },
+        {
+          "question": "Kadın hastalarda saç kazıtma yapılıyor mu?",
+          "answer": "Kadın hastalarımızda saçlar kesinlikle sıfıra vurulmaz; ense kısmında saçların altında tamamen gizlenen küçük bir pencereden kök alınıp DHI ile ekim yapılır."
+        }
+      ]
+    },
+    {
+      "id": "fue",
+      "slug": "fue-sac-ekimi",
+      "title": "Mikro FUE Saç Ekimi",
+      "metaTitle": "Gaziantep FUE Saç Ekimi | İzsiz Mikro Motor Greft Nakli",
+      "metaDescription": "Gaziantep Mikro FUE saç ekimi ile dikişsiz, izsiz ve yüksek greft kapasiteli kalıcı saç restorasyonu. 24 yıllık Halil Çetin deneyimiyle doğal ön saç çizgisi.",
+      "image": "/protocols/dogal-sac-cizgisi-tasarimi-fue.jpg",
+      "imageAlt": "Gaziantep Mikro FUE Saç Ekimi ve Doğal Ön Saç Çizgisi Tasarımı",
+      "excerpt": "Düşük devirli mikro motorlarla dikişsiz, iz bırakmayan homojen folikül alımı ve doğal yönelimli ekim.",
+      "description": "Mikro FUE (Follicular Unit Extraction), donör bölgedeki genetik olarak dökülmeye dirençli saç köklerinin 0.7–0.8 mm mikro punch uçlarla tek tek toplanıp seyrek alanlara nakledildiği uluslararası temel saç ekimi tekniğidir.",
+      "grafts": "2.500 – 5.000 greft",
+      "duration": "6 – 8 saat",
+      "recovery": "9 – 10 günde kabuk dökümü",
+      "anesthesia": "Konforlu Lokal Anestezi",
+      "contentHtml": "\n      <h2>Mikro FUE Saç Ekimi Nedir?</h2>\n      <p><strong>FUE (Follicular Unit Extraction)</strong>, eski şerit (FUT) yöntemindeki neşter ve dikiş izini tarihe gömen modern mikro-cerrahi saç nakli yöntemidir. Gaziantep kliniğimizde düşük torklu hassas mikro motorlar kullanılarak iki kulak arasındaki genetik olarak dökülmeme koduna sahip ense kökleri homojen dağılımla toplanır.</p>\n\n      <h2>Homojen Donör Koruması Neden Hayati Önem Taşır?</h2>\n      <p>Merdiven altı uygulamalarda sıkça görülen \"ense seyrelmesi veya güve yeniği görüntüsü\", aşırı büyük punch kullanımından ve aynı noktadan üst üste kök alınmasından kaynaklanır. Halil Çetin protokolünde:</p>\n      <ul>\n        <li><strong>0.7 – 0.8 mm Ultra İnce Punch:</strong> Greft yapısına göre seçilen ince uçlar sayesinde donör alanda noktasal iz dahi kalmaz.</li>\n        <li><strong>Santimetrekare Dengesi:</strong> Her santimetrekareden orantılı alım yapılarak operasyon sonrası saçınızı kısa kestirdiğinizde dahi doğal ense yoğunluğu korunur.</li>\n        <li><strong>Tekli-Çoklu Greft Ayrımı:</strong> Ön saç çizgisinin ilk 3–4 milimetresine yalnızca tekli (single) greftler yerleştirilerek yumuşak geçiş sağlanır; arka hatlara 2'li ve 3'lü greftlerle hacim verilir.</li>\n      </ul>\n\n      <h2>Kalıcı ve Ölçülebilir Sonuçlar</h2>\n      <p>Ekilen saçlar 3. aydan itibaren çıkmaya başlar, 6. ayda %65–70 yoğunluğa ulaşır ve 12. ayda ömür boyu kalıcı nihai formunu alır. Detaylı aşamaları <a href=\"/surec\">6 Adımda Saç Ekimi Süreci</a> sayfamızdan inceleyebilirsiniz.</p>\n    ",
+      "faqs": [
+        {
+          "question": "Mikro FUE saç ekimi sonrası ensede dikiş izi kalır mı?",
+          "answer": "Hayır. Mikro FUE yönteminde neşter veya dikiş kullanılmaz; 0.7–0.8 mm mikro uçlarla alım yapıldığı için ense bölgesi birkaç gün içinde tamamen kapanır."
+        },
+        {
+          "question": "Ekilen saçlar ilerleyen yıllarda tekrar dökülür mü?",
+          "answer": "Ense donör bölgesindeki saç kökleri DHT (dihidrotestosteron) hormonuna karşı genetik olarak dirençli olduğu için yeni yerlerinde de ömür boyu dökülmeme özelliğini korur."
+        },
+        {
+          "question": "İkinci bir sıklaştırma seansı yapılabilir mi?",
+          "answer": "Çok geniş açıklıklarda (Norwood 6–7) ilk seansta donör bölge korunduğu takdirde 10–12 ay sonra tepe bölgesi için ikinci bir seans güvenle planlanabilir."
+        }
+      ]
     },
     {
       "id": "beard",
       "slug": "sakal-ekimi",
-      "title": "Sakal & Kaş Ekimi",
+      "title": "Sakal ve Bıyık Ekimi",
+      "metaTitle": "Gaziantep Sakal ve Bıyık Ekimi | Doğal Açı & Köse Sakal Tedavisi",
+      "metaDescription": "Gaziantep sakal ve bıyık ekimi kliniğimizde yüz anatomisine uygun 10°–20° doğal yatay açıyla izsiz DHI/Safir sakal, favori ve yara izi kapatma ekimi.",
       "image": "/protocols/gaziantep-sakal-kas-ekimi-oncesi-sonrasi.jpg",
-      "excerpt": "Yüz oranlarına göre tasarlanan sakal, favori ve kaş yoğunluğu.",
-      "description": "Yüz hatlarınıza altın orana uygun, tamamen doğal bir görünüm kazandıran sakal, bıyık ve kaş ekimi uygulamalarımız, estetik cerrahi hassasiyetiyle gerçekleştirilir. Yüz simetrisi ve kıl çıkış yönleri titizlikle hesaplanarak yapılan bu ekim işlemleri, seyrelme veya yara izi gibi sorunları kalıcı olarak ortadan kaldırır. Saç Ekim Uzmanı Halil Çetin'in deneyimiyle yüzünüzün karakterine en uygun, karizmatik ve dolgun sonuçlara kliniğimizde güvenle ulaşabilirsiniz.",
-      "grafts": "800 – 2.500 greft",
+      "imageAlt": "Gaziantep Sakal ve Bıyık Ekimi Öncesi Sonrası Doğal Sonuçlar",
+      "excerpt": "Yüz anatomisine ve çene hattına göre 10°–20° doğal yatay çıkış açısıyla tasarlanan kalıcı sakal, bıyık ve favori ekimi.",
+      "description": "Gaziantep sakal ve bıyık ekimi uygulamamız; genetik köselik, bölgesel sakal boşlukları (sakal kıran sekeli), yanık veya ameliyat/yara izlerini kalıcı olarak kapatmak için yüz estetiği hassasiyetiyle gerçekleştirilir.",
+      "grafts": "800 – 3.000 greft",
       "duration": "3 – 6 saat",
-      "imageAlt": "Gaziantep Sakal ve Kaş Ekimi Öncesi Sonrası Sonuçları"
+      "recovery": "6 – 8 günde iyileşme",
+      "anesthesia": "Konforlu Lokal Anestezi",
+      "contentHtml": "\n      <h2>Gaziantep Sakal ve Bıyık Ekimi Nedir?</h2>\n      <p><strong>Sakal ve bıyık ekimi</strong>, ense donör bölgesinden veya çene altı gereksiz boyun kıllarından tek tek alınan sağlıklı köklerin; yanak, çene, bıyık ve favori bölgelerindeki seyrek veya tamamen boş alanlara mikro-cerrahi yöntemle nakledilmesidir. Gaziantep ve Güneydoğu Anadolu bölgesinde erkek estetiğinin en önemli tamamlayıcısı olan sakal ekimi, kafa derisine göre çok daha ince açı ve tekli greft ustalığı gerektirir.</p>\n\n      <h2>Doğal Sakal Ekiminin 3 Altın Kuralı</h2>\n      <ul>\n        <li><strong>10° – 20° Ultra Yatay Çıkış Açısı:</strong> Saç kökleri kafa derisinden 40–45 dereceyle çıkarken, yüzdeki sakal kılları cilde paralel (10–20 derece) uzar. Dik ekilen sakallar yapay durur; Halil Çetin protokolünde yüz kıvrımlarına tam paralel mikro-kanallar ve Choi kalemleri kullanılır.</li>\n        <li><strong>Sadece Tekli (Single) Kök Seçimi:</strong> Sakalda aynı gözenekten 3 kıl çıkması doğal değildir. Toplanan greftler mikroskobik olarak ayrıştırılarak yalnızca tekli ve kıl kalınlığı sakala uyumlu kökler kullanılır.</li>\n        <li><strong>Simetrik Yanak ve Çene Kontürü:</strong> Elmacık kemiği, dudak kenarı (bıyık-sakal bağlantısı) ve çene hattı lazer simetri ölçümüyle yüz tipinize göre çizilir.</li>\n      </ul>\n\n      <h2>Sakal Ekimi Sonrası Tıraş ve Bakım Süreci</h2>\n      <p>Operasyon lokal anestezi altında 3–6 saat sürer ve aynı gün taburcu olunur. Yüz bölgesinin kan dolaşımı çok güçlü olduğu için iyileşme saç ekiminden bile hızlıdır; 6–8 günde kabuklar dökülür. İlk makas düzeltmesi 15. günde, jilet/makine tıraşı ise doktor kontrolü sonrası 1. aydan itibaren güvenle yapılabilir.</p>\n    ",
+      "faqs": [
+        {
+          "question": "Hiç sakalı çıkmayan (köse) kişilerde kaç greft gerekir?",
+          "answer": "Tam köselik durumunda favori, yanak, bıyık ve çene bütünlüğü için ortalama 2.200 – 3.000 greft yeterli olurken; bölgesel yanak boşlukları veya yara izi kapatmada 600 – 1.500 greft yeterlidir."
+        },
+        {
+          "question": "Sakal ekimi sonrası yüzde çukur veya iz kalır mı?",
+          "answer": "0.6–0.7 mm ultra ince safir veya Choi implanter uçlar kullanıldığı için yüzde hiçbir çukurluk, sivilce izi veya kesi izi oluşmaz."
+        },
+        {
+          "question": "Ekilen sakallar normal sakal gibi uzar ve tıraş edilebilir mi?",
+          "answer": "Evet. Canlı kendi kıl kökleriniz nakledildiği için ömür boyu uzamaya devam eder; istediğiniz gibi uzatabilir, şekillendirebilir veya tıraş edebilirsiniz."
+        }
+      ]
+    },
+    {
+      "id": "eyebrow",
+      "slug": "kas-ekimi",
+      "title": "Doğal Kaş Ekimi",
+      "metaTitle": "Gaziantep Kaş Ekimi | DHI Tekli Kök ile Kalıcı & Doğal Kaş Tasarımı",
+      "metaDescription": "Gaziantep doğal kaş ekimi: kalıcı makyaj ve mikroblading'e son veren, 10–15 derece anatomik balık kılçığı açısıyla DHI kalıcı kaş restorasyonu.",
+      "image": "/protocols/beard-eyebrow-realistic.jpg",
+      "imageAlt": "Gaziantep Doğal Kaş Ekimi DHI Tekniği Uygulaması",
+      "excerpt": "Kalıcı makyaja gerek bırakmayan, yüz ifadesine uygun altın oran ve balık kılçığı yönelimli DHI kaş restorasyonu.",
+      "description": "Doğal kaş ekimi; aşırı kaş alımı, genetik seyreklik, yanık, dikiş izi veya geçirilmiş tedaviler sonucu dökülen kaşların, ense altındaki en ince tekli saç kökleriyle DHI Choi kalem tekniği kullanılarak kalıcı olarak yeniden oluşturulmasıdır.",
+      "grafts": "300 – 800 greft",
+      "duration": "2 – 3 saat",
+      "recovery": "5 – 7 günde hızlı iyileşme",
+      "anesthesia": "Konforlu Lokal Anestezi",
+      "contentHtml": "\n      <h2>Gaziantep Doğal Kaş Ekimi: Kalıcı Makyajın Ötesinde Gerçek Çözüm</h2>\n      <p>Microblading veya dövme (kalıcı makyaj) uygulamaları zamanla renk değiştirerek gri-kırmızı tonlara döner ve üç boyutlu gerçek kıl dokusu vermez. <strong>Gaziantep kaş ekimi</strong> kliniğimizde uyguladığımız mikro DHI kaş nakli ise tamamen kendi canlı kıl köklerinizle ömür boyu kalıcı, dokunulabilir ve doğal kaş yoğunluğu sağlar.</p>\n\n      <h2>Kaş Ekiminde Anatomik Açı ve Yön Mühendisliği</h2>\n      <ul>\n        <li><strong>Ense Altı İnce Tekli Folikül Seçimi:</strong> Kaş telleri saç tellerinden daha incedir; bu nedenle ense en alt sınırındaki en ince, tekli kökler özel 0.6 mm uçlarla seçilir.</li>\n        <li><strong>3 Bölgeli Balık Kılçığı (Herringbone) Yönelimi:</strong> Kaş pınarında (iç kısım) yukarı doğru, orta gövdede birbirini çaprazlayan yatay açıyla, kuyruk kısmında ise şakağa doğru aşağı yönelimli 10°–15° açıyla ekim yapılır.</li>\n        <li><strong>Gizli Donör Alımı:</strong> Saçların altında kalan 1–2 cm'lik minik bir pencereden alım yapıldığı için işlem sonrası dışarıdan hiçbir tıraş izi görünmez.</li>\n      </ul>\n\n      <h2>İyileşme ve Bakım</h2>\n      <p>2–3 saat süren konforlu işlem sonrasında aynı gün evinize dönebilirsiniz. 5–7 gün içinde minik kabuklanmalar dökülür. İlk aylarda ense karakterini taşıyan kaşlar zamanla kaş bölgesinin adaptasyonuna uyum sağlar ve periyodik uç kısaltmalarıyla kusursuz formunu korur.</p>\n    ",
+      "faqs": [
+        {
+          "question": "Daha önce microblading / kaş kontürü yaptıranlara kaş ekimi yapılır mı?",
+          "answer": "Evet, kesinlikle yapılır. Hatta solmuş veya rengi bozulmuş kalıcı makyaj izlerini doğal kıl dokusuyla tamamen kamufle etmek için en etkili yöntem kaş ekimidir."
+        },
+        {
+          "question": "Kaş ekimi ağrılı bir işlem midir ve kaç saat sürer?",
+          "answer": "Lokal anestezi sayesinde işlem boyunca ağrı hissedilmez ve tasarım dahil toplam 2–3 saat içinde tamamlanır."
+        },
+        {
+          "question": "Ekilen kaşlar dik dik çıkar mı?",
+          "answer": "0.6 mm ince Choi implanter kalemleriyle cilde 10–15 derece teğet açıyla ve tekli köklerin doğal kıvrım yönü hesaplanarak ekildiğinde dik çıkma olmaz, kaş kemiğine yatık uzar."
+        }
+      ]
+    },
+    {
+      "id": "women",
+      "slug": "kadinlarda-sac-ekimi",
+      "title": "Kadınlarda Saç Ekimi",
+      "metaTitle": "Gaziantep Kadınlarda Saç Ekimi | Tıraşsız DHI & Ön Alın Daraltma",
+      "metaDescription": "Gaziantep kadınlarda saç ekimi: saçları kazıtmadan gizli donör penceresi ve DHI tekniğiyle tepe ayrım çizgisi sıklaştırma ve geniş alın saç çizgisi tasarımı.",
+      "image": "/protocols/tepe-bolgesi-sac-ekimi-sonuclari.jpg",
+      "imageAlt": "Gaziantep Kadınlarda Tıraşsız DHI Saç Ekimi ve Sıklaştırma",
+      "excerpt": "Saçları kesmeden gizli pencere alımı ve DHI kalemlerle kadın tipi seyrelme ve geniş alın hattı restorasyonu.",
+      "description": "Kadınlarda saç ekimi; genetik kadın tipi dökülme (Ludwig evreleri), hormonal seyrelme, traksiyon alopesisi (sıkı toplama kaynaklı şakak açılması) veya doğuştan geniş alın yapısını saçları tıraş etmeden DHI tekniğiyle kalıcı olarak tedavi eder.",
+      "grafts": "1.500 – 3.200 greft",
+      "duration": "5 – 7 saat",
+      "recovery": "6 – 8 günde gizli iyileşme",
+      "anesthesia": "Konforlu Lokal Anestezi",
+      "contentHtml": "\n      <h2>Gaziantep Kadınlarda Saç Ekimi Nasıl Planlanır?</h2>\n      <p>Kadınlarda saç dökülmesi erkeklerden farklı seyreder; genellikle ön saç çizgisi korunurken orta ayrım çizgisinde (Ludwig paterni) açılma, şakak boşalması veya yapısal olarak yüksek/geniş alın görünümü ön plandadır. Gaziantep VIP kliniğimizde kadın hastalarımız için <strong>%100 tıraşsız görünüm</strong> sağlayan özel DHI protokolü uygulanır.</p>\n\n      <h2>Operasyon Öncesi Tıbbi Değerlendirme</h2>\n      <p>Kadın hastalarda başarılı bir ekimin ilk şartı dökülmenin altta yatan nedenini doğrulamaktır. Demir eksikliği (ferritin), tiroid fonksiyonları, D vitamini, B12 ve hormonal tablo değerlendirilerek donör bölgenin (ense köklerinin) kalıcı gücü analiz edilir.</p>\n\n      <h2>Kadın Hastalara Özel Tıraşsız DHI Avantajları</h2>\n      <ul>\n        <li><strong>Saçlar Kesilmez:</strong> Uzun saçlarınızın altında tamamen gizlenen küçük bir donör penceresinden kök alınır; saçınızı saldığınız veya topladığınız anda donör alan görünmez.</li>\n        <li><strong>Feminen Ön Saç Çizgisi ve Şakak Yumuşatma:</strong> Erkeklerdeki keskin M-köşeli hatların aksine, kadın yüz anatomisine uygun oval, yumuşak ve bebek saçları (vellus benzeri tekli kökler) ile desteklenen estetik alın daraltma çizgisi oluşturulur.</li>\n        <li><strong>Orta Ayrım Çizgisi Yoğunlaştırma:</strong> <a href=\"/tedaviler/dhi-sac-ekimi\">DHI Choi kalemleriyle</a> mevcut saç tellerine zarar vermeden ayrım hattındaki kafa derisi görünümü kapatılır.</li>\n      </ul>\n    ",
+      "faqs": [
+        {
+          "question": "Kadınlarda saç ekimi için saçların kazınması gerekir mi?",
+          "answer": "Kesinlikle hayır. Kadın hastalarımızda üst saçlar hiç kesilmez; ensede diğer saçların tamamen örttüğü gizli bir pencereden kök alımı yapılır."
+        },
+        {
+          "question": "Doğuştan geniş alın yapısı saç ekimiyle daraltılabilir mi?",
+          "answer": "Evet. Alın germe ameliyatına (cerrahi kesi izine) gerek kalmadan, ön saç çizgisi 1–2 cm aşağı çekilerek çok doğal ve feminen bir alın oranı elde edilir."
+        },
+        {
+          "question": "Kadınlarda ekilen saçların tutunma başarısı yüksek midir?",
+          "answer": "Hormonal ve metabolik değerler dengede olduğu ve ense donör alanı güçlü olduğu sürece kadınlarda DHI saç ekimi başarı oranı %95–98 seviyesindedir."
+        }
+      ]
     }
   ],
   "process": [
@@ -172,28 +386,53 @@
   "faqs": [
     {
       "id": "f1",
-      "question": "Saç ekimi kalıcı mıdır?",
-      "answer": "Donör bölgeden alınan foliküller genetik olarak dökülmeye dirençlidir. Doğru planlama ve donör koruması ile ekilen greftler kalıcıdır. İlerleyen dökülme için medikal destek gerekebilir."
+      "question": "2026 Gaziantep saç ekimi fiyatları ne kadar ve neye göre belirlenir?",
+      "answer": "Saç ekimi fiyatları; ihtiyaç duyulan greft sayısına (Norwood dökülme evresi), seçilen mikro-cerrahi tekniğe (Safir FUE, DHI Choi Kalem, Gold Saç Ekimi veya Tıraşsız Ekim) ve tek/çift seans planlamasına göre kişiye özel belirlenir. Kliniğimizde paket şişirmesi olmadan şeffaf protokol uygulanır; WhatsApp'tan fotoğraf göndererek 10 dakika içinde ücretsiz greft ve fiyat analizi alabilirsiniz."
     },
     {
       "id": "f2",
-      "question": "FUE mi DHI mi?",
-      "answer": "Geniş alan ve yüksek greft sayısında FUE / Safir FUE; saç çizgisi, sıklaştırma ve mevcut saçı koruma ihtiyacında DHI öne çıkar. Karar, analiz sonrası verilir."
+      "question": "Safir FUE mi yoksa DHI saç ekimi mi daha iyidir?",
+      "answer": "Her iki yöntem de kendi endikasyonunda üstündür: 3.000–5.500 greft gerektiren geniş alın ve tepe açıklıklarında gerçek safir kristal bıçaklı Safir FUE maksimum kapama sağlarken; mevcut saç aralarını sıklaştırma, ön hat hassasiyeti ve tıraşsız ekimde DHI (Choi Pen) öne çıkar. Gerekli vakalarda iki teknik hibrit olarak birleştirilir."
     },
     {
       "id": "f3",
-      "question": "Ne zaman işe dönerim?",
-      "answer": "Masa başı işler için genelde 3–5 gün yeterlidir. Kabuklar 10 gün içinde dökülür. Ağır spor 1 ay ertelenir."
+      "question": "Gaziantep'te en iyi saç ekim merkezi seçerken nelere dikkat edilmelidir?",
+      "answer": "Operasyonu bizzat yöneten uzmanın kaç yıllık deneyime sahip olduğu (Halil Çetin 24+ yıl, 21.000+ vaka), tek kullanımlık steril uç protokolü, donör bölgeyi yıpratmayan homojen alım, doğal altın oran ön saç çizgisi tasarımı ve 12 ay gerçek klinik takip sunup sunmadığı mutlaka sorgulanmalıdır."
     },
     {
       "id": "f4",
-      "question": "Şok dökülme normal midir?",
-      "answer": "Evet. 2–8. haftalar arasında ekilen saçlar geçici dökülebilir. 3. aydan itibaren yeni çıkış başlar, 12. ayda final yoğunluk görülür."
+      "question": "Kahramanmaraş, Şanlıurfa, Kilis, Adıyaman, Hatay veya Adana'dan günübirlik gelip dönebilir miyim?",
+      "answer": "Evet. Şehitkamil Hastaneler Bölgesi'ndeki kliniğimiz O-52 TAG Otoyolu bağlantısına 8 dakika mesafededir. 1–2 saatlik çevre illerden sabah 08:30'da gelen hastalarımız akşam 16:30–17:00 civarında işlemleri bitmiş şekilde aynı gün evlerine dönebilir; daha uzak illerden ve yurt dışından gelen misafirlerimiz için VIP otel ve transfer koordinasyonu sağlanır."
     },
     {
       "id": "f5",
-      "question": "Yurt dışından hasta kabul ediyor musunuz?",
-      "answer": "Evet. Online fotoğraf analizi, transfer ve konaklama koordinasyonu sunuyoruz. Operasyon günü Gaziantep'te olmanız yeterlidir."
+      "question": "Saç ekimi işlemi ağrılı mıdır?",
+      "answer": "Operasyon öncesi uygulanan konforlu lokal anestezi protokolü sayesinde işlem süresince (6–8 saat) hiçbir ağrı hissedilmez. Hastalarımız operasyon esnasında televizyon izleyebilir, müzik dinleyebilir ve dinlenebilir."
+    },
+    {
+      "id": "f6",
+      "question": "Saçları kazıtmadan (tıraşsız) saç ekimi mümkün mü?",
+      "answer": "Evet. Özellikle 1.500–3.000 greft aralığındaki sıklaştırma vakalarında, yöneticilerde, kamu çalışanlarında ve kadın hastalarda ense saçlarının gizlediği küçük bir pencereden kök alınarak DHI Choi kalemleriyle görünür tıraş olmadan ekim yapılabilmektedir."
+    },
+    {
+      "id": "f7",
+      "question": "Saç ekimi sonrası iyileşme süreci ve işe dönüş kaç gün sürer?",
+      "answer": "Masa başı işlere 3. günden itibaren dönülebilir. İlk yıkama kliniğimizde yapılır, devam eden özel köpük/losyon yıkamalarıyla 8–10. günde tüm kabuklar dökülür ve kızarıklık hızla kaybolur."
+    },
+    {
+      "id": "f8",
+      "question": "Şok dökülme nedir, ekilen saçlar ne zaman tam olarak çıkar?",
+      "answer": "Operasyondan sonraki 2. ile 6. haftalar arasında ekilen kıl gövdelerinin geçici olarak dökülmesine 'şok dökülme' denir; kökler cilt altında canlıdır. 3. aydan itibaren kalıcı saçlar çıkmaya başlar, 6. ayda belirgin yoğunluk oluşur ve 12. ayda %100 nihai sonuca ulaşılır."
+    },
+    {
+      "id": "f9",
+      "question": "Ekilen saçlar ömür boyu kalıcı mıdır?",
+      "answer": "Evet. İki kulak arasındaki ense donör bölgesinden alınan saç folikülleri genetik olarak erkek tipi dökülme hormonuna (DHT) dirençli olduğu için nakledildikleri alanda da ömür boyu kalıcılığını korur."
+    },
+    {
+      "id": "f10",
+      "question": "Gaziantep yaz sıcağında saç ekimi yaptırılır mı?",
+      "answer": "Evet, yılın 12 ayı güvenle saç ekimi yapılabilir. Yaz aylarında yalnızca ilk 10–14 gün doğrudan öğle güneşinden korunmak, havuz/deniz ve hamamdan 1 ay uzak durmak yeterlidir; sıcak havanın kan dolaşımını hızlandırması doku iyileşmesini olumlu dahi destekler."
     }
   ],
   "about": {
@@ -324,13 +563,14 @@
       "testimonialsEyebrow": "Danışanlar",
       "faqTitle": "Sık sorulanlar",
       "marquee": [
-        "FUE",
-        "DHI",
+        "Gaziantep Saç Ekimi",
         "Safir FUE",
-        "Sakal ekimi",
-        "Doğal saç çizgisi",
-        "12 ay takip",
-        "Gaziantep"
+        "DHI Choi Pen",
+        "Gold Saç Ekimi",
+        "Tıraşsız Ekim",
+        "Sakal & Kaş Ekimi",
+        "Altın Oran Saç Çizgisi",
+        "12 Ay Uzman Takibi"
       ],
       "reelsTitle": "Öne Çıkan Sonuçlar",
       "reelsSubtitle": "Gerçek hastalarımızın operasyon süreçleri ve sonuçları.",
@@ -381,7 +621,9 @@
         "İyileşme ve Bakım": "İyileşme ve Bakım",
         "Sık Sorulan Sorular": "Sık Sorulan Sorular",
         "Kalıcılık": "Kalıcılık",
-        "Diğer": "Diğer"
+        "Diğer": "Diğer",
+        "Bölgesel SEO": "Bölgesel Saç Ekimi Rehberi",
+        "Bölgesel Rehber": "Bölgesel Saç Ekimi Rehberi"
       }
     }
   },
@@ -393,6 +635,14 @@
     {
       "href": "/tedaviler",
       "label": "Tedaviler"
+    },
+    {
+      "href": "/sac-ekimi-fiyatlari",
+      "label": "Fiyatlar"
+    },
+    {
+      "href": "/hizmet-bolgeleri",
+      "label": "Bölgeler"
     },
     {
       "href": "/surec",
@@ -491,6 +741,74 @@
     "Silopi Saç Ekimi",
     "Hatay Saç Ekimi",
     "İskenderun Saç Ekimi",
-    "Antakya Saç Ekimi"
+    "Antakya Saç Ekimi",
+    "Adana Saç Ekimi",
+    "Mersin Saç Ekimi"
+  ],
+  "footerFaqSlugs": [
+    "sac-ekimi-fiyatlari-2026-ne-kadar",
+    "gaziantep-en-iyi-sac-ekim-merkezi-nasil-secilir",
+    "sac-ekimi-islemi-acitir-mi-agrili-midir",
+    "sac-ekimi-sonrasi-iyilesme-sureci-kac-gun-surer",
+    "fue-mi-yoksa-dhi-sac-ekimi-mi-daha-iyi",
+    "sac-ekimi-operasyonu-kac-saat-surer",
+    "sac-ekimi-sonrasi-ilk-yikama-ne-zaman-yapilir",
+    "tirassiz-sac-ekimi-mumkun-mu-kimlere-yapilir",
+    "sac-ekimi-icin-uygun-yas-araligi-nedir",
+    "ekilen-saclar-ileride-dokulur-mu-kalici-midir",
+    "sac-ekimi-sonuclari-ne-zaman-tam-belli-olur",
+    "sac-ekimi-sonrasi-sapka-takilir-mi",
+    "sac-ekimi-sonrasi-spor-ve-egzersiz-ne-zaman-yapilir",
+    "sac-ekiminden-sonra-iz-kalir-mi",
+    "kadinlarda-sac-ekimi-nasil-yapilir",
+    "sac-ekiminde-greft-hesaplama-nasil-yapilir",
+    "sigara-ve-alkol-tuketimi-sac-ekimini-etkiler-mi",
+    "sac-ekiminde-kok-hucre-ve-prp-tedavisi-faydali-mi",
+    "seker-ve-tansiyon-hastalari-sac-ekimi-yaptirabilir-mi",
+    "sac-ekimi-yaz-aylarinda-sicakta-yapilir-mi"
+  ],
+  "seoLocationSlugs": [
+    "gaziantep-sac-ekimi",
+    "gaziantep-sahinbey-sac-ekimi",
+    "gaziantep-sehitkamil-sac-ekimi",
+    "nizip-sac-ekimi",
+    "oguzeli-sac-ekimi",
+    "islahiye-sac-ekimi",
+    "nurdagi-sac-ekimi",
+    "diyarbakir-sac-ekimi",
+    "diyarbakir-kayapinar-sac-ekimi",
+    "diyarbakir-yenisehir-sac-ekimi",
+    "baglar-sac-ekimi",
+    "sanliurfa-sac-ekimi",
+    "urfa-karakopru-sac-ekimi",
+    "siverek-sac-ekimi",
+    "birecik-sac-ekimi",
+    "viransehir-sac-ekimi",
+    "mardin-sac-ekimi",
+    "kiziltepe-sac-ekimi",
+    "midyat-sac-ekimi",
+    "nusaybin-sac-ekimi",
+    "batman-sac-ekimi",
+    "kozluk-sac-ekimi",
+    "adiyaman-sac-ekimi",
+    "besni-sac-ekimi",
+    "kahta-sac-ekimi",
+    "osmaniye-sac-ekimi",
+    "kadirli-sac-ekimi",
+    "duzici-sac-ekimi",
+    "kahramanmaras-sac-ekimi",
+    "elbistan-sac-ekimi",
+    "onikisubat-sac-ekimi",
+    "elazig-sac-ekimi",
+    "malatya-sac-ekimi",
+    "kilis-sac-ekimi",
+    "sirnak-sac-ekimi",
+    "cizre-sac-ekimi",
+    "silopi-sac-ekimi",
+    "hatay-sac-ekimi",
+    "iskenderun-sac-ekimi",
+    "antakya-sac-ekimi",
+    "adana-sac-ekimi",
+    "mersin-sac-ekimi"
   ]
 }

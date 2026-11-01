@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter } from "next/font/google";
-import { Cormorant_Garamond } from "next/font/google";
+import { Inter, Cormorant_Garamond } from "next/font/google";
+import { unstable_cache } from "next/cache";
+import { Toaster } from "sonner";
 import { getContent } from "@/lib/content";
 import { siteUrl } from "@/lib/utils";
+import { knowledgeGraphJsonLd, OG_LOCALE_MAP } from "@/lib/seo";
 import { prisma } from "@/lib/db";
-import { unstable_cache } from "next/cache";
 import { CookieBanner } from "@/components/ui/cookie-banner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
-import { Toaster } from "sonner";
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -26,10 +26,13 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
-  const params = await props.params;
-  const content = await getContent(params.lang);
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await props.params;
+  const content = await getContent(lang);
   const url = siteUrl();
+  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
   return {
     metadataBase: new URL(url),
@@ -39,97 +42,66 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
     },
     description: content.seo.description,
     keywords: content.seo.keywords,
-    authors: [{ name: content.clinic.doctorName }],
+    authors: [{ name: content.clinic.doctorName, url: `${url}/halil-cetin-kimdir` }],
+    creator: content.clinic.doctorName,
+    publisher: content.clinic.legalName,
+    category: "Medical & Health",
     openGraph: {
       type: "website",
-      locale: "tr_TR",
-      url,
-      siteName: content.clinic.legalName,
+      locale: OG_LOCALE_MAP[lang] || "tr_TR",
+      siteName: "Halil Çetin Saç Ekim Merkezi - Gaziantep",
       title: content.seo.title,
       description: content.seo.description,
-      images: [
-        {
-          url: `${url}/sac-ekim-uzmani-halil-cetin-portre.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "Saç Ekim Uzmanı Halil Çetin",
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: content.seo.title,
       description: content.seo.description,
-      images: [`${url}/sac-ekim-uzmani-halil-cetin-portre.jpg`],
     },
-    alternates: { canonical: url },
-    verification: {
-      google: "google-site-verification-id",
-    },
+    ...(googleVerification
+      ? {
+          verification: {
+            google: googleVerification,
+          },
+        }
+      : {}),
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
   };
 }
 
-export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
-  const resolvedParams = await params;
-  const lang = resolvedParams.lang;
+const getTheme = unstable_cache(
+  async () => {
+    try {
+      const s = await prisma.siteSettings.findUnique({ where: { id: "default" } });
+      return s ? JSON.parse(s.themeConfig) : null;
+    } catch {
+      return null;
+    }
+  },
+  ["site-theme"],
+  { tags: ["layout"] }
+);
+
+export default async function RootLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
   const content = await getContent(lang);
-  const url = siteUrl();
-
-  const schemaOrg = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "MedicalClinic",
-        "name": content.clinic.legalName,
-        "image": `${url}/sac-ekim-uzmani-halil-cetin-portre.jpg`,
-        "@id": `${url}/#clinic`,
-        "url": url,
-        "telephone": content.clinic.phone,
-        "email": content.clinic.email,
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Atay Plaza, Mücahitler Mah. 52062 Nolu Sk Bina No: 2, A Blok Kat: 8 Daire: 29",
-          "addressLocality": "Şehitkamil",
-          "addressRegion": "Gaziantep",
-          "postalCode": "27090",
-          "addressCountry": "TR"
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "09:00",
-          "closes": "19:00"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "Halil Çetin",
-        "jobTitle": "Saç Ekim Uzmanı",
-        "url": url,
-        "worksFor": {
-          "@id": `${url}/#clinic`
-        }
-      }
-    ]
-  };
-
-  const getTheme = unstable_cache(
-    async () => {
-      try {
-        const s = await prisma.siteSettings.findUnique({ where: { id: "default" } });
-        return s ? JSON.parse(s.themeConfig) : null;
-      } catch (e) {
-        return null;
-      }
-    },
-    ["site-theme"],
-    { tags: ["layout"] }
-  );
-
+  const schemaGraph = knowledgeGraphJsonLd(content, lang);
   const theme = await getTheme();
 
   return (
@@ -140,30 +112,37 @@ export default async function RootLayout({ children, params }: { children: React
       className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
+        <meta name="geo.region" content="TR-27" />
+        <meta name="geo.placename" content="Şehitkamil, Gaziantep" />
+        <meta name="geo.position" content="37.0748307;37.3705138" />
+        <meta name="ICBM" content="37.0748307, 37.3705138" />
         {theme && (
-          <style dangerouslySetInnerHTML={{
-            __html: `
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `
               html:not(.dark) {
                 ${theme.background ? `--background: ${theme.background};` : ""}
                 ${theme.foreground ? `--foreground: ${theme.foreground};` : ""}
                 ${theme.gold ? `--gold: ${theme.gold};` : ""}
                 ${theme.goldSoft ? `--gold-soft: ${theme.goldSoft};` : ""}
               }
-            `
-          }} />
+            `,
+            }}
+          />
         )}
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {/* Google Tag Manager (noscript) */}
         <noscript>
-          <iframe 
+          <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-KMNBGHWJ"
-            height="0" 
-            width="0" 
+            height="0"
+            width="0"
+            title="Google Tag Manager"
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        
+
         {/* Google Tag Manager */}
         <Script id="google-tag-manager" strategy="lazyOnload">
           {`
@@ -174,11 +153,11 @@ export default async function RootLayout({ children, params }: { children: React
             })(window,document,'script','dataLayer','GTM-KMNBGHWJ');
           `}
         </Script>
-        
-        {/* Structured Data (JSON-LD) */}
+
+        {/* Authoritative Entity Knowledge Graph (JSON-LD) */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
         />
 
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
@@ -192,13 +171,14 @@ export default async function RootLayout({ children, params }: { children: React
             className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 hover:shadow-xl dark:shadow-black/50"
             aria-label={content.ui.whatsappAria}
           >
-            <img 
-              src="/whatsapp.png" 
-              alt="WhatsApp" 
+            <img
+              src="/whatsapp.png"
+              alt=""
+              aria-hidden="true"
               width={32}
               height={32}
               loading="lazy"
-              className="h-8 w-8 object-contain" 
+              className="h-8 w-8 object-contain"
             />
           </a>
           <Toaster position="top-center" richColors theme="system" />

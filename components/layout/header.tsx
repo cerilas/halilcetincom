@@ -4,10 +4,9 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, localizedPath } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
-
 import type { SiteContent } from "@/lib/types";
 
 export function Header({ content }: { content: SiteContent }) {
@@ -16,7 +15,8 @@ export function Header({ content }: { content: SiteContent }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const locales = ["tr", "en", "ar"];
-  const currentLocale = locales.find((l) => pathname.startsWith(`/${l}/`) || pathname === `/${l}`) || "tr";
+  const currentLocale =
+    locales.find((l) => pathname.startsWith(`/${l}/`) || pathname === `/${l}`) || "tr";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,64 +27,87 @@ export function Header({ content }: { content: SiteContent }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (pathname.startsWith("/admin")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/yonetim")) return null;
 
   return (
-    <header 
+    <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-        isScrolled ? "bg-background/95 dark:bg-background/80 md:backdrop-blur-md border-b border-line" : "bg-transparent"
+        isScrolled
+          ? "bg-background/95 dark:bg-background/80 md:backdrop-blur-md border-b border-line"
+          : "bg-transparent"
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Link
-          href={currentLocale === "tr" ? "/" : `/${currentLocale}`}
+          href={localizedPath(currentLocale, "/")}
           className="flex items-center hover:opacity-80 transition-opacity"
         >
-          <img 
-            src="/DARK-BG.png" 
-            alt="Halil Çetin Saç Ekim Merkezi Gaziantep Logo" 
-            className="hidden h-14 w-auto dark:block" 
+          <img
+            src="/DARK-BG.png"
+            alt="Halil Çetin Saç Ekim Merkezi Gaziantep"
+            width={168}
+            height={56}
+            className="hidden h-14 w-auto dark:block"
           />
-          <img 
-            src="/LIGHT-BG.png" 
-            alt="Halil Çetin Saç Ekim Merkezi Gaziantep Logo" 
-            className="block h-14 w-auto dark:hidden" 
+          <img
+            src="/LIGHT-BG.png"
+            alt="Halil Çetin Saç Ekim Merkezi Gaziantep"
+            width={168}
+            height={56}
+            className="block h-14 w-auto dark:hidden"
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-line bg-background dark:bg-background/70 px-2 py-1.5 md:backdrop-blur-md md:flex">
-          {content.headerLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href === "/" ? (currentLocale === "tr" ? "/" : `/${currentLocale}`) : (currentLocale === "tr" ? link.href : `/${currentLocale}${link.href}`)}
-              className={cn(
-                "rounded-full px-3 py-1.5 text-xs tracking-wide text-muted transition-colors hover:text-foreground",
-                pathname.startsWith(link.href) && "bg-black/5 dark:bg-white/5 text-foreground",
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav
+          aria-label={
+            currentLocale === "en"
+              ? "Main navigation"
+              : currentLocale === "ar"
+              ? "القائمة الرئيسية"
+              : "Ana menü"
+          }
+          className="hidden items-center gap-0.5 rounded-full border border-line bg-background dark:bg-background/70 px-2 py-1.5 md:backdrop-blur-md md:flex"
+        >
+          {content.headerLinks.map((link) => {
+            const href = localizedPath(currentLocale, link.href);
+            const isActive =
+              link.href === "/"
+                ? pathname === href
+                : pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={href}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "rounded-full px-3 py-1.5 text-xs tracking-wide text-muted transition-colors hover:text-foreground",
+                  isActive && "bg-black/5 dark:bg-white/5 text-foreground font-medium"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-3">
           <LanguageSwitcher />
           <ThemeToggle />
-          <Link 
-            href={currentLocale === "tr" ? "/randevu" : `/${currentLocale}/randevu`}
-            className="flex items-center justify-center rounded-full bg-gold px-6 py-2 text-sm font-bold text-white transition-all hover:bg-gold-soft dark:text-black"
+          <Link
+            href={localizedPath(currentLocale, "/randevu")}
+            className="flex items-center justify-center rounded-full bg-gold px-5 py-2 text-sm font-bold text-white transition-all hover:bg-gold-soft dark:text-black"
           >
             {content.ui.appointment}
           </Link>
           <a
-            href={`https://wa.me/905321616090?text=${encodeURIComponent(content.ui.whatsappCta)}`}
+            href={`https://wa.me/${content.clinic.whatsapp}?text=${encodeURIComponent(content.ui.whatsappCta)}`}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={content.ui.whatsappAria}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] transition-transform hover:scale-105"
-            title={content.ui.whatsappAria}
           >
-            <img src="/whatsapp.png" alt="WhatsApp" className="h-5 w-5 object-contain" />
+            <img src="/whatsapp.png" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
           </a>
         </div>
 
@@ -94,29 +117,59 @@ export function Header({ content }: { content: SiteContent }) {
             type="button"
             className="rounded-full border border-line bg-background dark:bg-background/70 p-2"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menü"
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
+            aria-label={
+              currentLocale === "en"
+                ? "Toggle navigation menu"
+                : currentLocale === "ar"
+                ? "فتح القائمة"
+                : "Menüyü aç veya kapat"
+            }
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="mx-5 rounded-2xl border border-line bg-background/95 p-4 md:backdrop-blur-xl md:hidden">
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Mobile menu"
+          className="mx-5 rounded-2xl border border-line bg-background/95 p-4 shadow-xl md:backdrop-blur-xl md:hidden"
+        >
           <div className="mb-4 flex justify-center">
             <LanguageSwitcher />
           </div>
           {content.headerLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href === "/" ? (currentLocale === "tr" ? "/" : `/${currentLocale}`) : (currentLocale === "tr" ? link.href : `/${currentLocale}${link.href}`)}
+              href={localizedPath(currentLocale, link.href)}
               onClick={() => setOpen(false)}
-              className="block py-3 text-sm text-muted"
+              className="block py-2.5 text-sm text-muted hover:text-foreground"
             >
               {link.label}
             </Link>
           ))}
-        </div>
+          <div className="mt-4 flex flex-col gap-2.5 border-t border-line pt-4">
+            <Link
+              href={localizedPath(currentLocale, "/randevu")}
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-center rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-white dark:text-black"
+            >
+              {content.ui.appointment}
+            </Link>
+            <a
+              href={`https://wa.me/${content.clinic.whatsapp}?text=${encodeURIComponent(content.ui.whatsappCta)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white"
+            >
+              <img src="/whatsapp.png" alt="" width={18} height={18} className="h-4 w-4 object-contain" />
+              {content.ui.whatsappAria}
+            </a>
+          </div>
+        </nav>
       )}
     </header>
   );

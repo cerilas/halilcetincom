@@ -37,6 +37,8 @@ export type Treatment = {
   id: string;
   slug: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   image?: string;
   imageAlt?: string;
   excerpt: string;
@@ -44,6 +46,9 @@ export type Treatment = {
   contentHtml?: string;
   grafts: string;
   duration: string;
+  recovery?: string;
+  anesthesia?: string;
+  faqs?: { question: string; answer: string }[];
 };
 
 export type ProcessStep = {
@@ -222,7 +227,9 @@ export type SiteContent = {
   headerLinks: { href: string; label: string }[];
   legalLinks: { name: string; href: string }[];
   footerFaqs: string[];
+  footerFaqSlugs?: string[];
   seoLocations: string[];
+  seoLocationSlugs?: string[];
 };
 
 export type Inquiry = {

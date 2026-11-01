@@ -1,45 +1,40 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import type { Faq } from "@/lib/types";
 
-export function FaqList({ items }: { items: Faq[] }) {
-  const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
-
+export function FaqList({
+  items,
+  groupName = "clinic-faq",
+}: {
+  items: Faq[];
+  groupName?: string;
+}) {
   return (
     <div className="divide-y divide-line border-y border-line">
-      {items.map((faq) => {
-        const isOpen = open === faq.id;
-        return (
-          <div key={faq.id}>
-            <button
-              type="button"
-              className="flex w-full items-center justify-between gap-6 py-6 text-left"
-              onClick={() => setOpen(isOpen ? null : faq.id)}
-              aria-expanded={isOpen}
+      {items.map((faq, idx) => (
+        <details
+          key={faq.id}
+          name={groupName}
+          open={idx === 0}
+          className="group"
+        >
+          <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
+            <span className="text-lg font-medium text-foreground group-hover:text-gold transition-colors">
+              {faq.question}
+            </span>
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-xl font-medium text-gold"
             >
-              <span className="text-lg text-foreground">{faq.question}</span>
-              <span className="text-gold">{isOpen ? "–" : "+"}</span>
-            </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28 }}
-                  className="overflow-hidden"
-                >
-                  <p className="pb-6 max-w-3xl text-sm leading-7 text-muted">
-                    {faq.answer}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+              <span className="group-open:hidden">+</span>
+              <span className="hidden group-open:inline">–</span>
+            </span>
+          </summary>
+          <div className="pb-6">
+            <p className="max-w-3xl text-sm leading-7 text-muted">
+              {faq.answer}
+            </p>
           </div>
-        );
-      })}
+        </details>
+      ))}
     </div>
   );
 }
