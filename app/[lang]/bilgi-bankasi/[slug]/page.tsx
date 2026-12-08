@@ -10,10 +10,14 @@ import { SpecialistEeatCard } from "@/components/sections/specialist-eeat-card";
 import {
   articleMedicalJsonLd,
   buildPageMetadata,
+  CANONICAL_SEO_LOCATION_SLUGS,
   extractFaqsFromHtml,
   faqJsonLdFromItems,
+  getIndexedLocalesForArticle,
   injectHeadingIdsAndExtractToc,
   JsonLd,
+  MICRO_DISTRICT_REGIONAL_SLUGS,
+  shouldIndexArticle,
 } from "@/lib/seo";
 import { localizedPath } from "@/lib/utils";
 import { prisma } from "@/lib/db";
@@ -62,6 +66,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? article.coverImageAltAr || article.coverImageAlt
       : article.coverImageAlt;
 
+  const indexedLocales = getIndexedLocalesForArticle(
+    article.slug,
+    article.category
+  );
+  const isIndexed = shouldIndexArticle(article.slug, article.category, lang);
+
   return buildPageMetadata({
     lang,
     path: `/bilgi-bankasi/${article.slug}`,
@@ -78,6 +88,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     type: "article",
     publishedTime: article.publishedAt.toISOString(),
     modifiedTime: article.updatedAt.toISOString(),
+    noIndex: !isIndexed,
+    indexedLocales,
   });
 }
 
@@ -93,7 +105,9 @@ export default async function ArticlePage({ params }: Props) {
 
   const relatedArticles = await prisma.article.findMany({
     where: {
-      slug: { not: slug },
+      slug: {
+        notIn: [slug, ...MICRO_DISTRICT_REGIONAL_SLUGS],
+      },
       category: article.category,
     },
     select: {
@@ -146,9 +160,13 @@ export default async function ArticlePage({ params }: Props) {
   const extractedFaqs = extractFaqsFromHtml(rawHtml);
   const categoryLabel =
     content.ui.knowledgeBase.categories?.[article.category] || article.category;
+  const isRegionalGuide =
+    article.category === "Bölgesel SEO" ||
+    article.category === "Bölgesel Rehber" ||
+    CANONICAL_SEO_LOCATION_SLUGS.includes(article.slug);
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <JsonLd
         data={articleMedicalJsonLd({
           slug: article.slug,
@@ -266,6 +284,20 @@ export default async function ArticlePage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: htmlWithIds }}
         />
 
+        {isRegionalGuide && lang === "tr" && (
+          <aside
+            aria-label="Klinik Protokol Özeti"
+            className="mt-10 rounded-2xl border border-line bg-card/80 p-6"
+          >
+            <h2 className="font-display text-2xl text-foreground">
+              Şehitkamil Hastaneler Bölgesi VIP Klinik & Konforlu Anestezi Standartlarımız
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-muted">
+              Halil Çetin Saç Ekim Merkezi, Gaziantep Şehitkamil Mücahitler Mahallesi Atay Plaza Kat: 8 adresinde 24+ yıllık vaka tecrübesiyle hizmet verir. Ağrı eşiği düşük misafirlerimiz için <strong>iğnesiz basınçlı / konforlu lokal anestezi</strong> seçeneği, tek hasta için açılan steril <strong>gerçek Safir kristal</strong>, <strong>Choi DHI kalem</strong> ve <strong>biyouyumlu Gold uçlar</strong> ile donör bölgede iz bırakmayan homojen mikro alım standart olarak uygulanır.
+            </p>
+          </aside>
+        )}
+
         {/* Contextual Commercial Actions */}
         <div className="mt-12 flex flex-wrap gap-3 rounded-2xl border border-gold/25 bg-gold/5 p-6">
           <Link
@@ -273,10 +305,10 @@ export default async function ArticlePage({ params }: Props) {
             className="inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-xs sm:text-sm font-bold text-white dark:text-black hover:bg-gold-soft transition-colors"
           >
             {lang === "en"
-              ? "2026 Cost & Graft Calculator"
+              ? "2026–2027 Cost & Graft Calculator"
               : lang === "ar"
-              ? "حاسبة البصيلات والأسعار 2026"
-              : "2026 Fiyat Rehberi & Greft Hesaplama"}
+              ? "حاسبة البصيلات والأسعار 2026–2027"
+              : "2026 – 2027 Fiyat Rehberi & Greft Hesaplama"}
             <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
           <Link
@@ -366,7 +398,7 @@ export default async function ArticlePage({ params }: Props) {
         )}
       </article>
 
-      <CtaSection content={content} />
+      <CtaSection content={content} lang={lang} />
     </SiteShell>
   );
 }

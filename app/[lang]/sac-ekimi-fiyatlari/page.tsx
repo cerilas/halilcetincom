@@ -11,6 +11,8 @@ import { CtaSection } from "@/components/sections/cta-section";
 import { buildPageMetadata, faqJsonLdFromItems, JsonLd } from "@/lib/seo";
 import { localizedPath } from "@/lib/utils";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ lang: string }>;
 };
@@ -53,17 +55,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildPageMetadata({
     lang,
     path: "/sac-ekimi-fiyatlari",
-    title: "Gaziantep Saç Ekimi Fiyatları 2026 & Greft Hesaplama Rehberi",
+    title: "Gaziantep Saç Ekimi Fiyatları 2026 – 2027 & Greft Hesaplama",
     description:
-      "2026 Gaziantep saç ekimi fiyatları ne kadar? Safir FUE, DHI, Gold ve tıraşsız saç ekimi ücretlerini belirleyen kriterler, interaktif greft hesaplama aracı ve çevre illere özel VIP paketler.",
+      "2026 – 2027 Gaziantep saç ekimi fiyatları ne kadar? Safir FUE, DHI Choi Pen, Gold ve tıraşsız saç ekimi ücret kriterleri, interaktif greft hesaplama aracı ve çevre illere özel VIP paketler.",
     keywords: [
       "gaziantep saç ekimi fiyatları",
       "gaziantep saç ekimi fiyatları 2026",
+      "gaziantep saç ekimi fiyatları 2027",
       "3000 greft saç ekimi fiyatı gaziantep",
       "4000 greft saç ekimi fiyatı",
       "5000 greft saç ekimi fiyatı",
       "safir fue saç ekimi fiyatları gaziantep",
       "dhi saç ekimi fiyatları gaziantep",
+      "iğnesiz saç ekimi gaziantep",
       "greft hesaplama",
     ],
   });
@@ -152,7 +156,7 @@ export default async function PricingAndGraftPage({ params }: Props) {
   const isTr = lang !== "en" && lang !== "ar";
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <JsonLd data={faqJsonLdFromItems(pricingFaqs)} />
 
       <article className="mx-auto max-w-6xl px-5 pt-32 pb-24">
@@ -185,10 +189,10 @@ export default async function PricingAndGraftPage({ params }: Props) {
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-6xl md:text-7xl leading-[1.05]">
             {lang === "en"
-              ? "Gaziantep Hair Transplant Cost 2026 & Graft Calculator"
+              ? "Gaziantep Hair Transplant Cost 2026–2027 & Graft Calculator"
               : lang === "ar"
-              ? "أسعار زراعة الشعر في غازي عنتاب 2026 وحاسبة البصيلات"
-              : "Gaziantep Saç Ekimi Fiyatları 2026 ve Greft Hesaplama"}
+              ? "أسعار زراعة الشعر في غازي عنتاب 2026–2027 وحاسبة البصيلات"
+              : "Gaziantep Saç Ekimi Fiyatları 2026 – 2027 ve Greft Hesaplama"}
           </h1>
           <p className="mt-6 text-base sm:text-lg leading-relaxed text-muted">
             {lang === "en"
@@ -429,7 +433,7 @@ export default async function PricingAndGraftPage({ params }: Props) {
         </section>
       </article>
 
-      <CtaSection content={content} />
+      <CtaSection content={content} lang={lang} />
     </SiteShell>
   );
 }

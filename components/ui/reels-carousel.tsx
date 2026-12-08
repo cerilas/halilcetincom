@@ -135,20 +135,22 @@ export function ReelsCarousel({ reels }: { reels: Reel[] }) {
     <div className="relative group/scroll py-10 overflow-hidden">
       {/* Left Button */}
       <button 
+        type="button"
         onClick={() => scrollByOffset(-320)}
         className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/50 border border-white/20 text-white flex items-center justify-center opacity-0 group-hover/scroll:opacity-100 transition-opacity disabled:opacity-0 hidden md:flex hover:bg-black/80 backdrop-blur-sm shadow-xl"
         aria-label="Scroll left"
       >
-        <ChevronLeft size={24} />
+        <ChevronLeft size={24} aria-hidden="true" />
       </button>
 
       {/* Right Button */}
       <button 
+        type="button"
         onClick={() => scrollByOffset(320)}
         className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/50 border border-white/20 text-white flex items-center justify-center opacity-0 group-hover/scroll:opacity-100 transition-opacity disabled:opacity-0 hidden md:flex hover:bg-black/80 backdrop-blur-sm shadow-xl"
         aria-label="Scroll right"
       >
-        <ChevronRight size={24} />
+        <ChevronRight size={24} aria-hidden="true" />
       </button>
 
       {/* Scroll Container */}

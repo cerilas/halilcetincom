@@ -29,8 +29,13 @@ export function ReelCard({ reel, isActive = false, onActivate }: ReelCardProps) 
 
   useEffect(() => {
     if (isActive) {
-      videoRef.current?.play().catch(() => {});
-      setIsPlaying(true);
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReducedMotion) {
+        videoRef.current?.play().catch(() => {});
+        setIsPlaying(true);
+      } else {
+        setIsPlaying(false);
+      }
     } else {
       videoRef.current?.pause();
       if (videoRef.current) {
@@ -71,6 +76,7 @@ export function ReelCard({ reel, isActive = false, onActivate }: ReelCardProps) 
         width={300}
         height={533}
         preload={isActive ? "metadata" : "none"}
+        {...({ loading: "lazy" } as React.VideoHTMLAttributes<HTMLVideoElement>)}
         className="w-full h-full object-cover cursor-pointer"
         onClick={togglePlay}
         loop
@@ -142,7 +148,6 @@ export function ReelCard({ reel, isActive = false, onActivate }: ReelCardProps) 
           type="button"
           onClick={() => setIsLiked(!isLiked)}
           aria-label={isLiked ? "Beğeniyi geri al" : "Beğen"}
-          aria-pressed={isLiked}
           className="flex flex-col items-center gap-1 group"
         >
           <div className={cn("p-1.5 rounded-full transition-transform active:scale-75 drop-shadow-md", isLiked ? "text-red-500" : "text-white")}>

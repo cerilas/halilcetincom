@@ -9,6 +9,8 @@ import { CtaSection } from "@/components/sections/cta-section";
 import { buildPageMetadata, JsonLd } from "@/lib/seo";
 import { localizedPath, siteUrl } from "@/lib/utils";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ lang: string }>;
 };
@@ -66,7 +68,7 @@ export default async function HalilCetinPage({ params }: Props) {
   const url = siteUrl();
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -248,7 +250,7 @@ export default async function HalilCetinPage({ params }: Props) {
         </div>
       </article>
 
-      <CtaSection content={content} />
+      <CtaSection content={content} lang={lang} />
     </SiteShell>
   );
 }

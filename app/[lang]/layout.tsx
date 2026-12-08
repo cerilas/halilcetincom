@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Script from "next/script";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import { unstable_cache } from "next/cache";
@@ -12,6 +13,12 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
 import "@/app/globals.css";
 
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [{ lang: "tr" }, { lang: "en" }, { lang: "ar" }];
+}
+
 const inter = Inter({
   variable: "--font-geist-sans",
   subsets: ["latin", "latin-ext"],
@@ -21,7 +28,7 @@ const inter = Inter({
 const cormorant = Cormorant_Garamond({
   variable: "--font-instrument",
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -171,12 +178,13 @@ export default async function RootLayout({
             className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 hover:shadow-xl dark:shadow-black/50"
             aria-label={content.ui.whatsappAria}
           >
-            <img
+            <Image
               src="/whatsapp.png"
               alt=""
               aria-hidden="true"
               width={32}
               height={32}
+              sizes="32px"
               loading="lazy"
               className="h-8 w-8 object-contain"
             />

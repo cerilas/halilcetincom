@@ -10,6 +10,8 @@ import { CtaSection } from "@/components/sections/cta-section";
 import { buildPageMetadata, faqJsonLdFromItems, JsonLd } from "@/lib/seo";
 import { localizedPath } from "@/lib/utils";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ lang: string }>;
 };
@@ -240,7 +242,7 @@ export default async function ServiceAreasHubPage({ params }: Props) {
   ];
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <JsonLd data={faqJsonLdFromItems(regionalFaqs)} />
 
       <article className="mx-auto max-w-6xl px-5 pt-32 pb-24">
@@ -424,7 +426,7 @@ export default async function ServiceAreasHubPage({ params }: Props) {
         )}
       </article>
 
-      <CtaSection content={content} />
+      <CtaSection content={content} lang={lang} />
     </SiteShell>
   );
 }

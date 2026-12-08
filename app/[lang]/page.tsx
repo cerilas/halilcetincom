@@ -4,6 +4,8 @@ import { buildPageMetadata, faqJsonLd, JsonLd } from "@/lib/seo";
 import { SiteShell } from "@/components/layout/site-shell";
 import { HomeView } from "@/components/sections/home-view";
 
+export const revalidate = 300;
+
 export async function generateMetadata(props: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
@@ -27,7 +29,7 @@ export default async function HomePage(props: {
   const content = await getContent(lang);
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <JsonLd data={faqJsonLd(content)} />
       <HomeView content={content} lang={lang} />
     </SiteShell>

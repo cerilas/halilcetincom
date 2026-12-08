@@ -1,15 +1,29 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn, localizedPath } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
-import type { SiteContent } from "@/lib/types";
 
-export function Header({ content }: { content: SiteContent }) {
+type HeaderProps = {
+  headerLinks: { href: string; label: string }[];
+  whatsapp: string;
+  appointmentLabel: string;
+  whatsappCta: string;
+  whatsappAria: string;
+};
+
+export function Header({
+  headerLinks,
+  whatsapp,
+  appointmentLabel,
+  whatsappCta,
+  whatsappAria,
+}: HeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,18 +57,20 @@ export function Header({ content }: { content: SiteContent }) {
           href={localizedPath(currentLocale, "/")}
           className="flex items-center hover:opacity-80 transition-opacity"
         >
-          <img
+          <Image
             src="/DARK-BG.png"
             alt="Halil Çetin Saç Ekim Merkezi Gaziantep"
             width={168}
             height={56}
+            sizes="168px"
             className="hidden h-14 w-auto dark:block"
           />
-          <img
+          <Image
             src="/LIGHT-BG.png"
             alt="Halil Çetin Saç Ekim Merkezi Gaziantep"
             width={168}
             height={56}
+            sizes="168px"
             className="block h-14 w-auto dark:hidden"
           />
         </Link>
@@ -69,7 +85,7 @@ export function Header({ content }: { content: SiteContent }) {
           }
           className="hidden items-center gap-0.5 rounded-full border border-line bg-background dark:bg-background/70 px-2 py-1.5 md:backdrop-blur-md md:flex"
         >
-          {content.headerLinks.map((link) => {
+          {headerLinks.map((link) => {
             const href = localizedPath(currentLocale, link.href);
             const isActive =
               link.href === "/"
@@ -98,16 +114,23 @@ export function Header({ content }: { content: SiteContent }) {
             href={localizedPath(currentLocale, "/randevu")}
             className="flex items-center justify-center rounded-full bg-gold px-5 py-2 text-sm font-bold text-white transition-all hover:bg-gold-soft dark:text-black"
           >
-            {content.ui.appointment}
+            {appointmentLabel}
           </Link>
           <a
-            href={`https://wa.me/${content.clinic.whatsapp}?text=${encodeURIComponent(content.ui.whatsappCta)}`}
+            href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(whatsappCta)}`}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={content.ui.whatsappAria}
+            aria-label={whatsappAria}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] transition-transform hover:scale-105"
           >
-            <img src="/whatsapp.png" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
+            <Image
+              src="/whatsapp.png"
+              alt=""
+              width={20}
+              height={20}
+              sizes="20px"
+              className="h-5 w-5 object-contain"
+            />
           </a>
         </div>
 
@@ -141,7 +164,7 @@ export function Header({ content }: { content: SiteContent }) {
           <div className="mb-4 flex justify-center">
             <LanguageSwitcher />
           </div>
-          {content.headerLinks.map((link) => (
+          {headerLinks.map((link) => (
             <Link
               key={link.href}
               href={localizedPath(currentLocale, link.href)}
@@ -157,16 +180,23 @@ export function Header({ content }: { content: SiteContent }) {
               onClick={() => setOpen(false)}
               className="flex items-center justify-center rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-white dark:text-black"
             >
-              {content.ui.appointment}
+              {appointmentLabel}
             </Link>
             <a
-              href={`https://wa.me/${content.clinic.whatsapp}?text=${encodeURIComponent(content.ui.whatsappCta)}`}
+              href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(whatsappCta)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white"
             >
-              <img src="/whatsapp.png" alt="" width={18} height={18} className="h-4 w-4 object-contain" />
-              {content.ui.whatsappAria}
+              <Image
+                src="/whatsapp.png"
+                alt=""
+                width={18}
+                height={18}
+                sizes="18px"
+                className="h-4 w-4 object-contain"
+              />
+              {whatsappAria}
             </a>
           </div>
         </nav>

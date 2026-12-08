@@ -10,7 +10,7 @@ import { PinCard } from "@/components/ui/pin-card";
 import { SearchBar } from "@/components/ui/search-bar";
 import { prisma } from "@/lib/db";
 import { CtaSection } from "@/components/sections/cta-section";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, MICRO_DISTRICT_REGIONAL_SLUGS, PRIMARY_REGIONAL_HUB_SLUGS } from "@/lib/seo";
 import { localizedPath } from "@/lib/utils";
 
 export const revalidate = 3600;
@@ -27,12 +27,18 @@ export async function generateMetadata({
   const { lang } = await params;
   const sp = await searchParams;
   const hasQuery = typeof sp.q === "string" && sp.q.trim().length > 0;
+  const pageNum = typeof sp.page === "string" ? parseInt(sp.page, 10) || 1 : 1;
+  const canonicalPath =
+    !hasQuery && pageNum > 1 ? `/bilgi-bankasi?page=${pageNum}` : "/bilgi-bankasi";
 
   if (lang === "en") {
     return buildPageMetadata({
       lang,
-      path: "/bilgi-bankasi",
-      title: "Gaziantep Hair Transplant Knowledge Base & Medical Guides",
+      path: canonicalPath,
+      title:
+        pageNum > 1
+          ? `Gaziantep Hair Transplant Knowledge Base — Page ${pageNum}`
+          : "Gaziantep Hair Transplant Knowledge Base & Medical Guides",
       description:
         "Evidence-based medical guides on Sapphire FUE, DHI, Gold hair transplant, graft calculation, recovery timelines, and regional VIP care in Gaziantep.",
       noIndex: hasQuery,
@@ -42,8 +48,11 @@ export async function generateMetadata({
   if (lang === "ar") {
     return buildPageMetadata({
       lang,
-      path: "/bilgi-bankasi",
-      title: "موسوعة ودليل زراعة الشعر الطبي في غازي عنتاب",
+      path: canonicalPath,
+      title:
+        pageNum > 1
+          ? `موسوعة زراعة الشعر في غازي عنتاب — صفحة ${pageNum}`
+          : "موسوعة ودليل زراعة الشعر الطبي في غازي عنتاب",
       description:
         "مقالات طبية شاملة وموثوقة حول زراعة الشعر بالسفير FUE و DHI، مراحل التعافي، الأسعار، ونصائح الأخصائي خليل جتين.",
       noIndex: hasQuery,
@@ -52,10 +61,13 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     lang,
-    path: "/bilgi-bankasi",
-    title: "Saç Ekimi Bilgi Bankası & Gaziantep Uzman Rehberi",
+    path: canonicalPath,
+    title:
+      pageNum > 1
+        ? `Saç Ekimi Bilgi Bankası & Gaziantep Rehberi — Sayfa ${pageNum}`
+        : "Saç Ekimi Bilgi Bankası & Gaziantep Uzman Rehberi",
     description:
-      "Gaziantep ve çevre illerde saç ekimi fiyatları, Safir FUE ve DHI farkları, greft hesaplama, şok dökülme, iyileşme süreci ve uzman Halil Çetin rehberleri.",
+      "Gaziantep ve çevre illerde 2026–2027 saç ekimi fiyatları, Safir FUE ve DHI farkları, greft hesaplama, şok dökülme, iyileşme süreci ve uzman Halil Çetin rehberleri.",
     keywords: [
       "saç ekimi bilgi bankası",
       "gaziantep saç ekimi rehberi",
@@ -82,6 +94,14 @@ export default async function KnowledgeBasePage({ params, searchParams }: Props)
     typeof resolvedSearchParams.q === "string" ? resolvedSearchParams.q : "";
   const ITEMS_PER_PAGE = 9;
 
+  const excludedSlugs =
+    lang === "tr"
+      ? MICRO_DISTRICT_REGIONAL_SLUGS
+      : [
+          ...MICRO_DISTRICT_REGIONAL_SLUGS,
+          ...PRIMARY_REGIONAL_HUB_SLUGS.filter((s) => s !== "gaziantep-sac-ekimi"),
+        ];
+
   const whereClause = q
     ? {
         OR: [
@@ -90,26 +110,36 @@ export default async function KnowledgeBasePage({ params, searchParams }: Props)
           { category: { contains: q, mode: "insensitive" as const } },
         ],
       }
-    : {};
+    : {
+        slug: { notIn: excludedSlugs },
+      };
 
-  const [articles, totalCount, absoluteTotal] = await Promise.all([
-    prisma.article.findMany({
-      where: whereClause,
-      skip: (page - 1) * ITEMS_PER_PAGE,
-      take: ITEMS_PER_PAGE,
-      orderBy: {
-        publishedAt: "desc",
-      },
-    }),
-    prisma.article.count({ where: whereClause }),
-    prisma.article.count(),
-  ]);
+  let articles: Awaited<ReturnType<typeof prisma.article.findMany>> = [];
+  let totalCount = 0;
+  let absoluteTotal = 0;
+
+  try {
+    [articles, totalCount, absoluteTotal] = await Promise.all([
+      prisma.article.findMany({
+        where: whereClause,
+        skip: (page - 1) * ITEMS_PER_PAGE,
+        take: ITEMS_PER_PAGE,
+        orderBy: {
+          updatedAt: "desc",
+        },
+      }),
+      prisma.article.count({ where: whereClause }),
+      prisma.article.count({ where: { slug: { notIn: excludedSlugs } } }),
+    ]);
+  } catch {
+    articles = [];
+  }
 
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
   const kbBasePath = localizedPath(lang, "/bilgi-bankasi");
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <section className="mx-auto max-w-6xl px-5 pt-32 pb-32">
         <Breadcrumbs
           lang={lang}

@@ -1,6 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Calculator, MapPin, ShieldCheck, BookOpen, Car, Hotel } from "lucide-react";
+import { unstable_cache } from "next/cache";
+import {
+  ArrowUpRight,
+  Calculator,
+  MapPin,
+  ShieldCheck,
+  BookOpen,
+  Car,
+  Hotel,
+  Sparkles,
+  CheckCircle2,
+} from "lucide-react";
 import type { SiteContent } from "@/lib/types";
 import { localizedPath } from "@/lib/utils";
 import { prisma } from "@/lib/db";
@@ -25,14 +36,141 @@ const FEATURED_PILLAR_SLUGS = [
   "sac-ekiminde-greft-hesaplama-nasil-yapilir",
 ];
 
+type FeaturedArticleItem = {
+  slug: string;
+  title: string;
+  titleEn: string | null;
+  titleAr: string | null;
+  metaDescription: string | null;
+  metaDescriptionEn: string | null;
+  metaDescriptionAr: string | null;
+  category: string;
+};
+
+const FALLBACK_FEATURED_ARTICLES: FeaturedArticleItem[] = [
+  {
+    slug: "gaziantep-sac-ekimi",
+    title: "Gaziantep Saç Ekimi Rehberi: Safir FUE, DHI, Gold Tekniği ve Fiyatlar",
+    titleEn: "Gaziantep Hair Transplant Guide: Sapphire FUE, DHI, Gold FUE & Costs",
+    titleAr: "دليل زراعة الشعر في غازي عنتاب: سفير FUE و DHI والأسعار",
+    metaDescription:
+      "Gaziantep Şehitkamil'de 24+ yıl deneyim ve 21.000+ operasyonla Safir FUE, DHI Choi Pen, Gold ve Tıraşsız Saç Ekimi rehberi ve ücretsiz analiz.",
+    metaDescriptionEn:
+      "Complete guide to Sapphire FUE, DHI Choi Pen, and Gold Hair Transplant at Halil Çetin VIP Clinic in Şehitkamil, Gaziantep.",
+    metaDescriptionAr:
+      "دليل شامل لزراعة الشعر في غازي عنتاب بتقنيات السفير FUE وأقلام تشوي DHI في عيادة خليل جتين.",
+    category: "Bölgesel SEO",
+  },
+  {
+    slug: "sac-ekimi-fiyatlari-2026-ne-kadar",
+    title: "Saç Ekimi Fiyatları 2026 – 2027 Ne Kadar? Greft ve Teknik Rehberi",
+    titleEn: "How Much Does a Hair Transplant Cost in 2026–2027?",
+    titleAr: "كم تكلفة زراعة الشعر في 2026–2027؟",
+    metaDescription:
+      "Gaziantep saç ekimi fiyatları neye göre belirlenir? Safir FUE, DHI, Gold ve tıraşsız saç ekimi maliyet kriterleri.",
+    metaDescriptionEn:
+      "Transparent breakdown of Sapphire FUE, DHI Choi Pen, and Gold FUE pricing factors in Gaziantep.",
+    metaDescriptionAr:
+      "تفاصيل تحديد تكلفة زراعة الشعر في غازي عنتاب حسب عدد البصيلات والتقنية.",
+    category: "Maliyet ve Planlama",
+  },
+  {
+    slug: "gaziantep-en-iyi-sac-ekim-merkezi-nasil-secilir",
+    title: "Gaziantep En İyi Saç Ekim Merkezi Nasıl Seçilir?",
+    titleEn: "How to Choose the Best Hair Transplant Clinic in Gaziantep?",
+    titleAr: "كيف تختار أفضل مركز لزراعة الشعر في غازي عنتاب؟",
+    metaDescription:
+      "Saç ekim merkezi seçerken uzman deneyimi, tek kullanımlık steril uçlar, donör koruması ve doğal ön saç çizgisi kriterleri.",
+    metaDescriptionEn:
+      "Key medical criteria for selecting a trusted hair restoration clinic and specialist in Gaziantep.",
+    metaDescriptionAr:
+      "أهم المعايير الطبية لاختيار أفضل مركز وأخصائي زراعة شعر في غازي عنتاب.",
+    category: "Sık Sorulan Sorular",
+  },
+  {
+    slug: "fue-mi-yoksa-dhi-sac-ekimi-mi-daha-iyi",
+    title: "Safir FUE mi Yoksa DHI Saç Ekimi mi Daha İyi?",
+    titleEn: "Sapphire FUE vs. DHI Hair Transplant: Which Is Better?",
+    titleAr: "أيهما أفضل: تقنية السفير FUE أم أقلام تشوي DHI؟",
+    metaDescription:
+      "Geniş açıklıklarda Safir FUE ile mevcut saç aralarını sıklaştırmada DHI Choi Kalem tekniğinin klinik karşılaştırması.",
+    metaDescriptionEn:
+      "Clinical comparison between real sapphire V-blades and direct Choi Implanter Pens.",
+    metaDescriptionAr:
+      "مقارنة سريرية بين تقنية السفير FUE وأقلام تشوي المباشرة DHI.",
+    category: "Tedavi Yöntemleri",
+  },
+  {
+    slug: "tirassiz-sac-ekimi-mumkun-mu-kimlere-yapilir",
+    title: "Tıraşsız Saç Ekimi Mümkün mü, Kimlere Yapılır?",
+    titleEn: "Is Unshaven Hair Transplant Possible & Who Is Eligible?",
+    titleAr: "هل زراعة الشعر بدون حلاقة ممكنة ولمن تصلح؟",
+    metaDescription:
+      "Saçları kazıtmadan gizli donör penceresi ve DHI Choi kalemleriyle iş ve sosyal hayata ara vermeden saç sıklaştırma.",
+    metaDescriptionEn:
+      "Discreet no-shave DHI hair restoration for executives, public servants, and female patients.",
+    metaDescriptionAr:
+      "زراعة الشعر بدون حلاقة الرأس لرجال الأعمال والموظفين والنساء.",
+    category: "Tedavi Yöntemleri",
+  },
+  {
+    slug: "sac-ekiminde-greft-hesaplama-nasil-yapilir",
+    title: "Saç Ekiminde Greft Hesaplama Nasıl Yapılır?",
+    titleEn: "How Is Graft Count Calculated in Hair Transplantation?",
+    titleAr: "كيف يتم حساب عدد البصيلات في زراعة الشعر؟",
+    metaDescription:
+      "Norwood dökülme evresine, donör bölge kapasitesine ve santimetrekare yoğunluğuna göre bilimsel greft hesaplama.",
+    metaDescriptionEn:
+      "Scientific graft calculation based on Norwood stage, donor reserve, and target density per cm².",
+    metaDescriptionAr:
+      "حساب عدد البصيلات علمياً بناءً على درجة الصلع وكثافة المنطقة المانحة.",
+    category: "Maliyet ve Planlama",
+  },
+];
+
+const queryFeaturedPillarArticles = unstable_cache(
+  async (): Promise<FeaturedArticleItem[]> => {
+    const rows = await prisma.article.findMany({
+      where: {
+        slug: { in: FEATURED_PILLAR_SLUGS },
+      },
+      select: {
+        slug: true,
+        title: true,
+        titleEn: true,
+        titleAr: true,
+        metaDescription: true,
+        metaDescriptionEn: true,
+        metaDescriptionAr: true,
+        category: true,
+      },
+    });
+    if (!rows || rows.length === 0) return FALLBACK_FEATURED_ARTICLES;
+    const orderMap = new Map(FEATURED_PILLAR_SLUGS.map((s, idx) => [s, idx]));
+    return rows.sort(
+      (a, b) => (orderMap.get(a.slug) ?? 99) - (orderMap.get(b.slug) ?? 99)
+    );
+  },
+  ["halilcetin-featured-pillar-articles"],
+  { revalidate: 3600, tags: ["articles"] }
+);
+
+async function getFeaturedPillarArticles(): Promise<FeaturedArticleItem[]> {
+  try {
+    return await queryFeaturedPillarArticles();
+  } catch {
+    return FALLBACK_FEATURED_ARTICLES;
+  }
+}
+
 const REGIONAL_HUB_CITIES = [
   { tr: "Gaziantep Merkez", en: "Gaziantep Center", ar: "مركز غازي عنتاب", slug: "gaziantep-sac-ekimi", timeTr: "Şehitkamil VIP Klinik", timeEn: "Şehitkamil VIP Clinic", timeAr: "عيادة شهيد كامل" },
-  { tr: "Şehitkamil", en: "Şehitkamil", ar: "شهيد كامل", slug: "gaziantep-sehitkamil-sac-ekimi", timeTr: "5-10 dk", timeEn: "5-10 min", timeAr: "5-10 دقائق" },
-  { tr: "Şahinbey", en: "Şahinbey", ar: "شاهين باي", slug: "gaziantep-sahinbey-sac-ekimi", timeTr: "10-15 dk", timeEn: "10-15 min", timeAr: "10-15 دقيقة" },
+  { tr: "Şehitkamil", en: "Şehitkamil", ar: "شهيد كامل", slug: "gaziantep-sehitkamil-sac-ekimi", timeTr: "5-10 dk (Mücahitler)", timeEn: "5-10 min", timeAr: "5-10 دقائق" },
+  { tr: "Şahinbey", en: "Şahinbey", ar: "شاهين باي", slug: "gaziantep-sahinbey-sac-ekimi", timeTr: "10-15 dk (Karataş/Binevler)", timeEn: "10-15 min", timeAr: "10-15 دقيقة" },
   { tr: "Nizip", en: "Nizip", ar: "نيزيب", slug: "nizip-sac-ekimi", timeTr: "35 dk (45 km)", timeEn: "35 min (45 km)", timeAr: "35 دقيقة (45 كم)" },
   { tr: "Kilis", en: "Kilis", ar: "كلس", slug: "kilis-sac-ekimi", timeTr: "45 dk (58 km)", timeEn: "45 min (58 km)", timeAr: "45 دقيقة (58 كم)" },
   { tr: "Kahramanmaraş", en: "Kahramanmaraş", ar: "كهرمان مرعش", slug: "kahramanmaras-sac-ekimi", timeTr: "1 saat (82 km)", timeEn: "1 hr (82 km)", timeAr: "ساعة واحدة (82 كم)" },
-  { tr: "İslahiye & Nurdağı", en: "İslahiye & Nurdağı", ar: "إصلاحية ونورداغي", slug: "islahiye-sac-ekimi", timeTr: "55 dk (88 km)", timeEn: "55 min (88 km)", timeAr: "55 دقيقة (88 كم)" },
+  { tr: "İslahiye & Nurdağı", en: "İslahiye & Nurdağı", ar: "إصلاحية ونورداغي", slug: "islahiye-sac-ekimi", timeTr: "42-55 dk (O-52)", timeEn: "42-55 min", timeAr: "42-55 دقيقة" },
   { tr: "Osmaniye", en: "Osmaniye", ar: "عثمانية", slug: "osmaniye-sac-ekimi", timeTr: "1 sa 15 dk (125 km)", timeEn: "1h 15m (125 km)", timeAr: "ساعة و15 د (125 كم)" },
   { tr: "Şanlıurfa", en: "Şanlıurfa", ar: "شانلي أورفا", slug: "sanliurfa-sac-ekimi", timeTr: "1 sa 30 dk (150 km)", timeEn: "1h 30m (150 km)", timeAr: "ساعة و30 د (150 كم)" },
   { tr: "Adıyaman", en: "Adıyaman", ar: "أديامان", slug: "adiyaman-sac-ekimi", timeTr: "1 sa 45 dk (152 km)", timeEn: "1h 45m (152 km)", timeAr: "ساعة و45 د (152 كم)" },
@@ -51,62 +189,126 @@ export async function HomeView({
   content: SiteContent;
   lang?: string;
 }) {
-  let featuredArticles: {
-    slug: string;
-    title: string;
-    titleEn: string | null;
-    titleAr: string | null;
-    metaDescription: string | null;
-    metaDescriptionEn: string | null;
-    metaDescriptionAr: string | null;
-    category: string;
-  }[] = [];
-
-  try {
-    const rows = await prisma.article.findMany({
-      where: {
-        slug: { in: FEATURED_PILLAR_SLUGS },
-      },
-      select: {
-        slug: true,
-        title: true,
-        titleEn: true,
-        titleAr: true,
-        metaDescription: true,
-        metaDescriptionEn: true,
-        metaDescriptionAr: true,
-        category: true,
-      },
-    });
-    const orderMap = new Map(FEATURED_PILLAR_SLUGS.map((s, idx) => [s, idx]));
-    featuredArticles = rows.sort(
-      (a, b) => (orderMap.get(a.slug) ?? 99) - (orderMap.get(b.slug) ?? 99)
-    );
-  } catch (err) {
-    console.error("Failed to fetch featured pillar articles:", err);
-  }
-
+  const featuredArticles = await getFeaturedPillarArticles();
   const isEn = lang === "en";
   const isAr = lang === "ar";
 
   return (
     <>
-      <HeroScrollSequence content={content} lang={lang} />
+      <HeroScrollSequence
+        hero={content.hero}
+        galleryLabels={{
+          before: content.ui.gallery.before,
+          after: content.ui.gallery.after,
+        }}
+        whatsapp={content.clinic.whatsapp}
+        whatsappAnalysis={content.ui.whatsappAnalysis}
+        whatsappLine={content.ui.contact.whatsappLine}
+        swipeHint={content.ui.home.swipeHint}
+        lang={lang}
+      />
 
-      <ScrollReveal>
-        <section className="border-y border-line">
-          <Marquee pauseOnHover className="[--duration:36s]">
-            {content.ui.home.marquee.map((item) => (
-              <span
-                key={item}
-                className="px-8 text-sm tracking-[0.28em] text-muted uppercase"
-              >
-                {item}
-              </span>
-            ))}
-          </Marquee>
-        </section>
-      </ScrollReveal>
+      {/* Marquee Strip */}
+      <section className="border-y border-line">
+        <Marquee pauseOnHover className="[--duration:36s]">
+          {content.ui.home.marquee.map((item) => (
+            <span
+              key={item}
+              className="px-8 text-sm tracking-[0.28em] text-muted uppercase"
+            >
+              {item}
+            </span>
+          ))}
+        </Marquee>
+      </section>
+
+      {/* Immediate Crawlable Clinical Authority & Gaziantep Trust Pillars */}
+      <section className="border-b border-line bg-card/50 py-14">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="rounded-2xl border border-line bg-background p-6">
+              <div className="flex items-center gap-2.5 text-gold text-xs font-semibold uppercase tracking-widest">
+                <ShieldCheck size={17} aria-hidden="true" />
+                <span>
+                  {isEn
+                    ? "24+ Years Specialist Authority"
+                    : isAr
+                    ? "خبرة تخصصية +24 عاماً"
+                    : "24+ Yıl Bizzat Uzman Güvencesi"}
+                </span>
+              </div>
+              <h2 className="mt-3 font-display text-2xl text-foreground">
+                {isEn
+                  ? "21,876+ Successful Hair & Beard Restorations"
+                  : isAr
+                  ? "أكثر من 21,876 عملية زراعة شعر ولحية ناجحة"
+                  : "Gaziantep'te 21.876+ Başarılı Saç & Sakal Ekimi"}
+              </h2>
+              <p className="mt-2 text-xs leading-6 text-muted">
+                {isEn
+                  ? "Every hairline design, donor preservation plan, and micro-channel stage at our Şehitkamil VIP clinic is supervised by Specialist Halil Çetin—never factory-style mass production."
+                  : isAr
+                  ? "تتم جميع مراحل التخطيط وتصميم خط الجبهة والاقتطاف المتجانس في عيادتنا بشهيد كامل تحت إشراف الأخصائي خليل جتين شخصياً."
+                  : "Şehitkamil Mücahitler Mahallesi (Hastaneler Bölgesi) Atay Plaza'daki VIP merkezimizde her operasyon seri üretim mantığıyla değil; Uzman Halil Çetin liderliğinde butik protokolle yürütülür."}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-background p-6">
+              <div className="flex items-center gap-2.5 text-gold text-xs font-semibold uppercase tracking-widest">
+                <Sparkles size={17} aria-hidden="true" />
+                <span>
+                  {isEn
+                    ? "Needle-Free & Painless Comfort"
+                    : isAr
+                    ? "تخدير مريح بدون ألم"
+                    : "İğnesiz & Konforlu Anestezi"}
+                </span>
+              </div>
+              <h2 className="mt-3 font-display text-2xl text-foreground">
+                {isEn
+                  ? "Single-Use Sapphire, DHI Choi & 24K Gold Tips"
+                  : isAr
+                  ? "شفرات السفير وأقلام تشوي DHI وتقنية الذهب"
+                  : "Safir FUE, DHI Choi Kalem & Gold Teknolojisi"}
+              </h2>
+              <p className="mt-2 text-xs leading-6 text-muted">
+                {isEn
+                  ? "Needle-free pressure local anesthesia eliminates injection anxiety, while single-patient sterile sapphire blades and Choi pens deliver 98%+ follicle survival."
+                  : isAr
+                  ? "تخدير موضعي مريح بدون إبر وأدوات معقمة تستخدم لمريض واحد فقط لضمان نسبة ثبات تتجاوز 98%."
+                  : "İğne korkusu olan danışanlarımız için basınçlı iğnesiz konforlu lokal anestezi uygulanır; tek kullanımlık gerçek safir kristal, DHI Choi ve altın uçlarla %98+ kök tutunma başarısı sağlanır."}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-background p-6">
+              <div className="flex items-center gap-2.5 text-gold text-xs font-semibold uppercase tracking-widest">
+                <MapPin size={17} aria-hidden="true" />
+                <span>
+                  {isEn
+                    ? "Regional Hub · Same-Day Access"
+                    : isAr
+                    ? "المركز الإقليمي · وصول يومي"
+                    : "Gaziantep & 14 Çevre İlin Merkezi"}
+                </span>
+              </div>
+              <h2 className="mt-3 font-display text-2xl text-foreground">
+                {isEn
+                  ? "45–120 Min From Neighboring Cities via O-52"
+                  : isAr
+                  ? "45–120 دقيقة من المدن المجاورة عبر الطريق السريع"
+                  : "Şehitkamil, Şahinbey ve Çevre İllerden Kolay Ulaşım"}
+              </h2>
+              <p className="mt-2 text-xs leading-6 text-muted">
+                {isEn
+                  ? "Direct 8-min access from O-52 Highway and 20-min from GZT Airport for Kahramanmaraş, Şanlıurfa, Kilis, Adıyaman, Osmaniye, Hatay, Adana, and Diyarbakır guests."
+                  : isAr
+                  ? "موقع مركزي على بعد 8 دقائق من الطريق السريع و20 دقيقة من مطار غازي عنتاب لمراجعي كهرمان مرعش وشانلي أورفا وكلس وهاتاي وأضنة."
+                  : "Şahinbey, İbrahimli ve Karataş'tan 10 dakikada; Kilis, Kahramanmaraş, Nizip, Osmaniye, Şanlıurfa, Adıyaman, Hatay ve Adana'dan O-52 otoyoluyla günübirlik gelip aynı akşam dönebilirsiniz."}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <ScrollReveal>
         <section className="relative min-h-[40vh] overflow-hidden border-b border-line bg-background/50 py-24">
@@ -121,7 +323,7 @@ export async function HomeView({
                     src="/halil-cetin-yeni-upd.jpeg"
                     alt="Gaziantep Saç Ekim Uzmanı Halil Çetin — Safir FUE, DHI ve Gold Saç Ekimi"
                     fill
-                    sizes="(max-width: 768px) 90vw, 500px"
+                    sizes="(max-width: 768px) 90vw, 450px"
                     className="object-cover"
                   />
                 </div>
@@ -129,30 +331,53 @@ export async function HomeView({
             </div>
 
             {/* Right Column - Bio & Stats */}
-            <div className="flex flex-col items-center border-t border-line pt-20 text-center md:items-start md:border-l md:border-t-0 md:pl-12 md:pt-0 md:text-left">
+            <div className="flex flex-col items-center border-t border-line pt-16 text-center md:items-start md:border-l md:border-t-0 md:pl-12 md:pt-0 md:text-left">
               <h2 className="font-display text-3xl text-foreground md:text-5xl">
                 Halil Çetin
               </h2>
-              <p className="mt-2 mb-12 text-xs tracking-[0.28em] text-gold uppercase">
+              <p className="mt-2 mb-10 text-xs tracking-[0.28em] text-gold uppercase">
                 {content.ui.bio.founderTitle}
               </p>
 
-              <p className="mb-4 text-xs tracking-[0.28em] text-gold uppercase">
+              <p className="mb-3 text-xs tracking-[0.28em] text-gold uppercase">
                 {content.ui.bio.expertiseAndTrust}
               </p>
               <div className="flex items-end text-gold">
                 <NumberTicker
                   value={21876}
-                  className="font-display text-[80px] font-light leading-none tracking-tighter"
+                  className="font-display text-[72px] sm:text-[80px] font-light leading-none tracking-tighter"
                 />
-                <span className="mb-4 ml-2 font-display text-7xl font-light">+</span>
+                <span className="mb-3 ml-2 font-display text-6xl sm:text-7xl font-light">+</span>
               </div>
-              <h3 className="mt-6 font-display text-3xl text-foreground md:text-4xl">
+              <h3 className="mt-5 font-display text-3xl text-foreground md:text-4xl">
                 {content.ui.bio.experience}
               </h3>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
                 {content.ui.bio.description}
               </p>
+
+              <ul className="mt-5 space-y-2 text-xs text-foreground/85 text-left">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-gold shrink-0" aria-hidden="true" />
+                  <span>
+                    {isEn
+                      ? "Golden Ratio Laser Front Hairline Design"
+                      : isAr
+                      ? "تصميم خط الجبهة بالليزر وفق النسبة الذهبية"
+                      : "Altın Oran Lazer Ön Saç Çizgisi Tasarımı"}
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-gold shrink-0" aria-hidden="true" />
+                  <span>
+                    {isEn
+                      ? "Homogeneous Donor Protection & 12-Month Follow-up"
+                      : isAr
+                      ? "حماية المنطقة المانحة ومتابعة لمدة 12 شهراً"
+                      : "İzsiz Homojen Donör Alımı & 12 Ay Birebir Kontrol"}
+                  </span>
+                </li>
+              </ul>
 
               <Link
                 href={localizedPath(lang, "/halil-cetin-kimdir")}
@@ -166,9 +391,10 @@ export async function HomeView({
         </section>
       </ScrollReveal>
 
-      <ScrollReveal>
-        <ReelsGallery content={content} />
-      </ScrollReveal>
+      <ReelsGallery
+        title={content.ui.home.reelsTitle}
+        subtitle={content.ui.home.reelsSubtitle}
+      />
 
       <ScrollReveal>
         <section className="cv-auto mx-auto max-w-6xl px-5 py-24">
@@ -208,6 +434,7 @@ export async function HomeView({
                         src={treatment.image || "/protocols/dogal-sac-cizgisi-tasarimi-fue.jpg"}
                         alt={treatment.imageAlt || treatment.title}
                         fill
+                        loading="lazy"
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-85 group-hover:opacity-100"
                       />
@@ -259,10 +486,10 @@ export async function HomeView({
               >
                 <Calculator size={16} aria-hidden="true" />
                 {isEn
-                  ? "2026 Pricing & Graft Calculator"
+                  ? "2026–2027 Pricing & Graft Calculator"
                   : isAr
-                  ? "أسعار 2026 وحاسبة البصيلات"
-                  : "2026 Fiyatlar & Greft Hesapla"}
+                  ? "أسعار 2026–2027 وحاسبة البصيلات"
+                  : "2026 – 2027 Fiyatlar & Greft Hesapla"}
               </Link>
             </div>
 
@@ -398,13 +625,17 @@ export async function HomeView({
         </section>
       </ScrollReveal>
 
-      <ResultsGallery content={content} />
+      <ResultsGallery
+        eyebrow={content.ui.gallery.eyebrow}
+        title={content.ui.gallery.title}
+        monthsLater={content.ui.gallery.monthsLater}
+      />
 
       <GoldSection content={content} lang={lang} />
 
       <ScrollReveal>
         <section className="cv-auto border-y border-line bg-card/40">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-5 pt-8 pb-20 md:grid-cols-4">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-5 pt-12 pb-16 md:grid-cols-4">
             {content.stats.map((stat) => (
               <div key={stat.id}>
                 <p className="font-display text-5xl text-gold-soft">
@@ -417,9 +648,11 @@ export async function HomeView({
         </section>
       </ScrollReveal>
 
-      <ScrollReveal>
-        <ProcessRail steps={content.process} content={content} />
-      </ScrollReveal>
+      <ProcessRail
+        steps={content.process}
+        eyebrow={content.ui.home.processEyebrow}
+        title={content.ui.home.processTitle}
+      />
 
       {/* Regional Authority Hub: Gaziantep & Surrounding Provinces */}
       <ScrollReveal>
@@ -455,10 +688,10 @@ export async function HomeView({
               >
                 <MapPin size={16} aria-hidden="true" />
                 {isEn
-                  ? "All 42 Service Regions"
+                  ? "Regional Travel & Hotel Matrix"
                   : isAr
-                  ? "جميع مناطق الخدمة (42)"
-                  : "Tüm Hizmet Bölgeleri (42 İl/İlçe)"}
+                  ? "دليل الوصول والإقامة للمدن"
+                  : "Tüm Çevre İller Ulaşım Rehberi"}
               </Link>
             </div>
 
@@ -498,7 +731,7 @@ export async function HomeView({
                   {isEn
                     ? "WhatsApp photo check-ins on days 3, 10, 30 and months 3, 6, 12 directly reviewed by Specialist Halil Çetin, plus in-clinic PRP/mesotherapy visits."
                     : isAr
-                    ? "متابعة دورية عبر واتساب وفي العيادة بإشراف مباشر من الأخصائي خليل شيتين لمدة عام كامل."
+                    ? "متابعة دورية عبر واتساب وفي العيادة بإشراف مباشر من الأخصائي خليل جتين لمدة عام كامل."
                     : "3. gün, 10. gün kabuk dökümü, 1., 3., 6. ve 12. ay kontrolleriniz hem WhatsApp üzerinden bizzat Uzman Halil Çetin tarafından hem de kliniğimizde takip edilir."}
                 </p>
               </div>
@@ -627,8 +860,13 @@ export async function HomeView({
       </ScrollReveal>
 
       <ScrollReveal>
-        <section className="cv-auto mx-auto max-w-6xl px-5 py-24">
-          <h2 className="font-display text-4xl">{content.ui.home.faqTitle}</h2>
+        <section
+          aria-labelledby="home-faq-heading"
+          className="cv-auto mx-auto max-w-6xl px-5 py-24"
+        >
+          <h2 id="home-faq-heading" className="font-display text-4xl">
+            {content.ui.home.faqTitle}
+          </h2>
           <div className="mt-10">
             <FaqList items={content.faqs} />
           </div>

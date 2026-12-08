@@ -10,6 +10,8 @@ import { CtaSection } from "@/components/sections/cta-section";
 import { buildPageMetadata } from "@/lib/seo";
 import { localizedPath } from "@/lib/utils";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ lang: string }>;
 };
@@ -67,7 +69,7 @@ export default async function TreatmentsPage({ params }: Props) {
   const content = await getContent(lang);
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <section className="mx-auto max-w-6xl px-5 pt-32 pb-20">
         <Breadcrumbs
           lang={lang}
@@ -149,7 +151,7 @@ export default async function TreatmentsPage({ params }: Props) {
           ))}
         </div>
       </section>
-      <CtaSection content={content} />
+      <CtaSection content={content} lang={lang} />
     </SiteShell>
   );
 }

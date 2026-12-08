@@ -438,6 +438,20 @@ export function ComparisonSlider({
         }
       }}
     >
+      {sequencePrefix && sequenceProgress === 0 && (
+        <Image
+          src={`${sequencePrefix}0001${sequenceExt}`}
+          alt={beforeAlt || ""}
+          draggable={false}
+          fill
+          sizes="(max-width: 1024px) 100vw, 80vw"
+          className={cn(
+            "object-cover object-top",
+            imageClassName,
+          )}
+          style={{ clipPath: beforeClip }}
+        />
+      )}
       {(beforeVideo || sequencePrefix) && (
         <canvas
           ref={canvasRef}

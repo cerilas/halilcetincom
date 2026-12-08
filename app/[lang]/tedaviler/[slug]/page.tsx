@@ -20,6 +20,8 @@ import { localizedPath } from "@/lib/utils";
 import { MagneticButton } from "@/components/react-bits/magnetic-button";
 import { CtaSection } from "@/components/sections/cta-section";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ slug: string; lang: string }>;
 };
@@ -83,7 +85,7 @@ export default async function TreatmentPage({ params }: Props) {
   const otherTreatments = content.treatments.filter((t) => t.slug !== treatment.slug);
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <JsonLd data={medicalProcedureJsonLd(treatment, content, lang)} />
       {extractedFaqs.length > 0 && (
         <JsonLd data={faqJsonLdFromItems(extractedFaqs)} />
@@ -261,7 +263,7 @@ export default async function TreatmentPage({ params }: Props) {
           </section>
         )}
       </article>
-      <CtaSection content={content} />
+      <CtaSection content={content} lang={lang} />
     </SiteShell>
   );
 }

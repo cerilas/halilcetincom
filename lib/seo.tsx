@@ -102,16 +102,96 @@ export const CANONICAL_SEO_LOCATION_SLUGS = [
   "mersin-sac-ekimi",
 ];
 
-export function buildAlternates(lang: string, path: string = "/") {
+export const PRIMARY_REGIONAL_HUB_SLUGS = [
+  "gaziantep-sac-ekimi",
+  "gaziantep-sehitkamil-sac-ekimi",
+  "gaziantep-sahinbey-sac-ekimi",
+  "nizip-sac-ekimi",
+  "oguzeli-sac-ekimi",
+  "islahiye-sac-ekimi",
+  "nurdagi-sac-ekimi",
+  "kilis-sac-ekimi",
+  "kahramanmaras-sac-ekimi",
+  "osmaniye-sac-ekimi",
+  "sanliurfa-sac-ekimi",
+  "adiyaman-sac-ekimi",
+  "hatay-sac-ekimi",
+  "iskenderun-sac-ekimi",
+  "antakya-sac-ekimi",
+  "adana-sac-ekimi",
+  "mersin-sac-ekimi",
+  "malatya-sac-ekimi",
+  "diyarbakir-sac-ekimi",
+  "mardin-sac-ekimi",
+  "batman-sac-ekimi",
+  "elazig-sac-ekimi",
+  "sirnak-sac-ekimi",
+] as const;
+
+const PRIMARY_REGIONAL_SET = new Set<string>(PRIMARY_REGIONAL_HUB_SLUGS);
+const ALL_LOCATION_SET = new Set<string>(CANONICAL_SEO_LOCATION_SLUGS);
+
+export const MICRO_DISTRICT_REGIONAL_SLUGS = CANONICAL_SEO_LOCATION_SLUGS.filter(
+  (s) => !PRIMARY_REGIONAL_SET.has(s)
+);
+
+export function getIndexedLocalesForArticle(
+  slug: string,
+  category?: string | null
+): ("tr" | "en" | "ar")[] {
+  const isRegional =
+    category === "Bölgesel SEO" || ALL_LOCATION_SET.has(slug);
+
+  if (!isRegional) {
+    return ["tr", "en", "ar"];
+  }
+
+  // Flagship Gaziantep guide is indexed across all 3 languages
+  if (slug === "gaziantep-sac-ekimi") {
+    return ["tr", "en", "ar"];
+  }
+
+  // Primary surrounding province & Gaziantep district hubs are indexed in Turkish only
+  // (preventing 80+ thin 100-word EN/AR doorway clones from diluting domain quality)
+  if (PRIMARY_REGIONAL_SET.has(slug)) {
+    return ["tr"];
+  }
+
+  // Outer-province micro-district pages remain accessible for users (follow) but noindex
+  return [];
+}
+
+export function shouldIndexArticle(
+  slug: string,
+  category?: string | null,
+  lang: string = "tr"
+): boolean {
+  const locales = getIndexedLocalesForArticle(slug, category);
+  const normLang = lang === "en" || lang === "ar" ? lang : "tr";
+  return locales.includes(normLang);
+}
+
+export function buildAlternates(
+  lang: string,
+  path: string = "/",
+  indexedLocales: ("tr" | "en" | "ar")[] = ["tr", "en", "ar"]
+) {
   const url = siteUrl();
+  const languages: Record<string, string> = {};
+  if (indexedLocales.includes("tr")) {
+    languages["tr-TR"] = `${url}${localizedPath("tr", path)}`;
+    languages["x-default"] = `${url}${localizedPath("tr", path)}`;
+  }
+  if (indexedLocales.includes("en")) {
+    languages["en-US"] = `${url}${localizedPath("en", path)}`;
+  }
+  if (indexedLocales.includes("ar")) {
+    languages["ar-SA"] = `${url}${localizedPath("ar", path)}`;
+  }
+
   return {
     canonical: `${url}${localizedPath(lang, path)}`,
-    languages: {
-      "tr-TR": `${url}${localizedPath("tr", path)}`,
-      "en-US": `${url}${localizedPath("en", path)}`,
-      "ar-SA": `${url}${localizedPath("ar", path)}`,
-      "x-default": `${url}${localizedPath("tr", path)}`,
-    },
+    ...(Object.keys(languages).length > 1 ? { languages } : {}),
   };
 }
 
@@ -128,6 +208,7 @@ export function buildPageMetadata({
   modifiedTime,
   noIndex = false,
   absoluteTitle = false,
+  indexedLocales = ["tr", "en", "ar"],
 }: {
   lang: string;
   path?: string;
@@ -141,12 +222,13 @@ export function buildPageMetadata({
   modifiedTime?: string;
   noIndex?: boolean;
   absoluteTitle?: boolean;
+  indexedLocales?: ("tr" | "en" | "ar")[];
 }): Metadata {
   const url = siteUrl();
   const pageUrl = `${url}${localizedPath(lang, path)}`;
   const ogLocale = OG_LOCALE_MAP[lang] || "tr_TR";
   const alternateLocale = Object.entries(OG_LOCALE_MAP)
-    .filter(([code]) => code !== lang)
+    .filter(([code]) => code !== lang && indexedLocales.includes(code as "tr" | "en" | "ar"))
     .map(([, val]) => val);
 
   const resolvedImage = image
@@ -159,7 +241,7 @@ export function buildPageMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
-    alternates: buildAlternates(lang, path),
+    alternates: buildAlternates(lang, path, noIndex ? [] : indexedLocales),
     openGraph: {
       type,
       locale: ogLocale,
@@ -295,27 +377,6 @@ export function knowledgeGraphJsonLd(content: SiteContent, lang: string = "tr") 
           description: t.excerpt,
           procedureType: "https://schema.org/SurgicalProcedure",
           url: `${url}${localizedPath(lang, `/tedaviler/${t.slug}`)}`,
-        })),
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.9",
-          bestRating: "5",
-          worstRating: "1",
-          ratingCount: "348",
-          reviewCount: String(Math.max(content.testimonials.length, 4)),
-        },
-        review: content.testimonials.map((t) => ({
-          "@type": "Review",
-          author: {
-            "@type": "Person",
-            name: t.name,
-          },
-          reviewBody: t.quote,
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: String(t.rating || 5),
-            bestRating: "5",
-          },
         })),
       },
       {

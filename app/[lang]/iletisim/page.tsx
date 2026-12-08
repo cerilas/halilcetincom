@@ -7,6 +7,9 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo";
 import { localizedPath, whatsappHref } from "@/lib/utils";
 import { ContactForm } from "@/components/sections/contact-form";
+import { ProtectedEmailLink } from "@/components/ui/protected-email-link";
+
+export const revalidate = 3600;
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -105,12 +108,10 @@ export default async function ContactPage({ params }: Props) {
               </div>
               <div className="flex items-center gap-4">
                 <Mail className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
-                <a
-                  href={`mailto:${content.clinic.email}`}
-                  className="hover:text-gold transition-colors"
-                >
-                  {content.clinic.email}
-                </a>
+                <ProtectedEmailLink
+                  email={content.clinic.email}
+                  className="hover:text-gold transition-colors text-left"
+                />
               </div>
               <div className="flex items-center gap-4">
                 <img
@@ -150,7 +151,7 @@ export default async function ContactPage({ params }: Props) {
             </div>
           </div>
 
-          <ContactForm content={content} />
+          <ContactForm formLabels={content.ui.contact.form} />
         </div>
       </section>
     </SiteShell>

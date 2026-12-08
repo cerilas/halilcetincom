@@ -1,20 +1,19 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import type { SiteContent } from "@/lib/types";
-import { usePathname } from "next/navigation";
 import { MapPin, Clock, Phone, Mail } from "lucide-react";
-import { CANONICAL_FOOTER_FAQ_SLUGS, CANONICAL_SEO_LOCATION_SLUGS } from "@/lib/seo";
-import { localizedPath, slugifyTr } from "@/lib/utils";
+import type { SiteContent } from "@/lib/types";
+import { CANONICAL_FOOTER_FAQ_SLUGS, PRIMARY_REGIONAL_HUB_SLUGS } from "@/lib/seo";
+import { inferLang, localizedPath, slugifyTr } from "@/lib/utils";
+import { ProtectedEmailLink } from "@/components/ui/protected-email-link";
 
-export function Footer({ content }: { content: SiteContent }) {
-  const pathname = usePathname();
-  const locales = ["tr", "en", "ar"];
-  const currentLocale =
-    locales.find((l) => pathname.startsWith(`/${l}/`) || pathname === `/${l}`) || "tr";
-
-  if (pathname.startsWith("/admin") || pathname.startsWith("/yonetim")) return null;
-
+export function Footer({
+  content,
+  lang,
+}: {
+  content: SiteContent;
+  lang?: string;
+}) {
+  const currentLocale = lang ?? inferLang(content.ui.appointment);
   const getHref = (path: string) => localizedPath(currentLocale, path);
 
   const extraFooterLinks = [
@@ -48,6 +47,25 @@ export function Footer({ content }: { content: SiteContent }) {
     ...extraFooterLinks.filter((l) => !existingHrefs.has(l.href)),
   ];
 
+  // Focus footer internal link equity on top 10 high-intent medical FAQs & 20 primary province/Gaziantep hubs
+  const primaryHubSet = new Set<string>(PRIMARY_REGIONAL_HUB_SLUGS);
+  const curatedLocations = content.seoLocations
+    .map((label, idx) => ({
+      label,
+      slug:
+        content.seoLocationSlugs?.[idx] ||
+        slugifyTr(label),
+    }))
+    .filter((item) => primaryHubSet.has(item.slug));
+
+  const curatedFaqs = content.footerFaqs.slice(0, 10).map((label, idx) => ({
+    label,
+    slug:
+      content.footerFaqSlugs?.[idx] ||
+      CANONICAL_FOOTER_FAQ_SLUGS[idx] ||
+      slugifyTr(label),
+  }));
+
   return (
     <footer className="cv-auto border-t border-line bg-background relative overflow-hidden">
       {/* Background glow */}
@@ -57,19 +75,21 @@ export function Footer({ content }: { content: SiteContent }) {
       <div className="relative z-10 mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-12">
         <div className="md:col-span-4 lg:col-span-4">
           <Link href={getHref("/")}>
-            <img
+            <Image
               src="/DARK-BG.png"
               alt="Halil Çetin Saç Ekim Merkezi Gaziantep"
               width={96}
               height={32}
+              sizes="96px"
               loading="lazy"
               className="h-8 w-auto opacity-90 transition-opacity hover:opacity-100 hidden dark:block"
             />
-            <img
+            <Image
               src="/LIGHT-BG.png"
               alt="Halil Çetin Saç Ekim Merkezi Gaziantep"
               width={96}
               height={32}
+              sizes="96px"
               loading="lazy"
               className="h-8 w-auto opacity-90 transition-opacity hover:opacity-100 block dark:hidden"
             />
@@ -116,23 +136,25 @@ export function Footer({ content }: { content: SiteContent }) {
                 {content.clinic.phone}
               </a>
             </p>
-            <p className="flex items-center gap-3">
+            <div className="flex items-center gap-3">
               <Mail size={16} aria-hidden="true" className="shrink-0 text-gold/50" />
-              <a href={`mailto:${content.clinic.email}`} className="hover:text-gold transition-colors">
-                {content.clinic.email}
-              </a>
-            </p>
+              <ProtectedEmailLink
+                email={content.clinic.email}
+                className="hover:text-gold transition-colors text-left"
+              />
+            </div>
             <a
               href={`https://wa.me/${content.clinic.whatsapp}?text=${encodeURIComponent(content.ui.whatsappCta)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 flex w-max items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white transition-transform hover:scale-105"
             >
-              <img
+              <Image
                 src="/whatsapp.png"
                 alt=""
                 width={20}
                 height={20}
+                sizes="20px"
                 loading="lazy"
                 className="h-5 w-5 object-contain"
               />
@@ -155,38 +177,44 @@ export function Footer({ content }: { content: SiteContent }) {
         </div>
       </div>
 
-      {/* Middle Tier: FAQs & SEO Regions */}
+      {/* Middle Tier: Curated FAQs & Primary Regional Authority Hubs */}
       <div className="relative z-10 border-t border-black/5 dark:border-white/5 bg-black/[0.01] dark:bg-white/[0.01]">
-        <div className="mx-auto max-w-7xl px-5 py-16">
-          <div className="grid gap-16 md:grid-cols-2 lg:grid-cols-12">
+        <div className="mx-auto max-w-7xl px-5 py-14">
+          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
             {/* FAQs */}
-            <div className="lg:col-span-4">
-              <p className="text-xs tracking-[0.2em] text-gold uppercase mb-6 font-medium">
-                {content.ui.faqTitle}
-              </p>
-              <ul className="flex flex-col gap-3">
-                {content.footerFaqs.map((faq, i) => {
-                  const faqSlug =
-                    content.footerFaqSlugs?.[i] ||
-                    CANONICAL_FOOTER_FAQ_SLUGS[i] ||
-                    slugifyTr(faq);
-                  return (
-                    <li key={`${faqSlug}-${i}`}>
-                      <Link
-                        href={getHref(`/bilgi-bankasi/${faqSlug}`)}
-                        className="text-xs text-muted/70 hover:text-gold transition-colors line-clamp-1"
-                      >
-                        {faq}
-                      </Link>
-                    </li>
-                  );
-                })}
+            <div className="lg:col-span-5">
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <p className="text-xs tracking-[0.2em] text-gold uppercase font-medium">
+                  {content.ui.faqTitle}
+                </p>
+                <Link
+                  href={getHref("/bilgi-bankasi")}
+                  className="text-xs text-gold hover:underline"
+                >
+                  {currentLocale === "en"
+                    ? "All Guides →"
+                    : currentLocale === "ar"
+                    ? "جميع المقالات ←"
+                    : "Tüm Rehberler →"}
+                </Link>
+              </div>
+              <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+                {curatedFaqs.map((faq) => (
+                  <li key={faq.slug}>
+                    <Link
+                      href={getHref(`/bilgi-bankasi/${faq.slug}`)}
+                      className="text-xs text-muted/75 hover:text-gold transition-colors line-clamp-1"
+                    >
+                      {faq.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* SEO Locations */}
-            <div className="lg:col-span-8">
-              <div className="flex items-center justify-between gap-4 mb-6">
+            {/* Primary Regional Hubs */}
+            <div className="lg:col-span-7">
+              <div className="flex items-center justify-between gap-4 mb-5">
                 <p className="text-xs tracking-[0.2em] text-gold uppercase font-medium">
                   {content.ui.serviceAreas}
                 </p>
@@ -195,29 +223,23 @@ export function Footer({ content }: { content: SiteContent }) {
                   className="text-xs text-gold hover:underline"
                 >
                   {currentLocale === "en"
-                    ? "View All Regions →"
+                    ? "All Neighboring Cities →"
                     : currentLocale === "ar"
-                    ? "عرض جميع المناطق ←"
-                    : "Tüm Bölgeleri Gör →"}
+                    ? "عرض جميع المدن ←"
+                    : "Tüm İl & İlçe Ulaşım Tablosu →"}
                 </Link>
               </div>
-              <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-3">
-                {content.seoLocations.map((loc, i) => {
-                  const locSlug =
-                    content.seoLocationSlugs?.[i] ||
-                    CANONICAL_SEO_LOCATION_SLUGS[i] ||
-                    slugifyTr(loc);
-                  return (
-                    <li key={`${locSlug}-${i}`}>
-                      <Link
-                        href={getHref(`/bilgi-bankasi/${locSlug}`)}
-                        className="text-[11px] text-muted/60 hover:text-gold transition-colors truncate block"
-                      >
-                        {loc}
-                      </Link>
-                    </li>
-                  );
-                })}
+              <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2.5">
+                {curatedLocations.map((loc) => (
+                  <li key={loc.slug}>
+                    <Link
+                      href={getHref(`/bilgi-bankasi/${loc.slug}`)}
+                      className="text-xs text-muted/70 hover:text-gold transition-colors truncate block"
+                    >
+                      {loc.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

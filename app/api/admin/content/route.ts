@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { isAdminAuthed } from "@/lib/auth";
 import { getContent, getInquiries, saveContent } from "@/lib/content";
 import { type SiteId } from "@/lib/sites";
@@ -35,5 +36,6 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Geçersiz içerik" }, { status: 400 });
   }
   await saveContent(content, locale, site);
+  revalidatePath("/", "layout");
   return NextResponse.json({ ok: true, site });
 }

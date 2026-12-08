@@ -6,6 +6,8 @@ import { ProcessRail } from "@/components/sections/process-rail";
 import { CtaSection } from "@/components/sections/cta-section";
 import { buildPageMetadata, howToProcessJsonLd, JsonLd } from "@/lib/seo";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ lang: string }>;
 };
@@ -54,7 +56,7 @@ export default async function ProcessPage({ params }: Props) {
   const content = await getContent(lang);
 
   return (
-    <SiteShell content={content}>
+    <SiteShell content={content} lang={lang}>
       <JsonLd data={howToProcessJsonLd(content, lang)} />
       <div className="mx-auto max-w-6xl px-5 pt-32">
         <Breadcrumbs
@@ -96,9 +98,13 @@ export default async function ProcessPage({ params }: Props) {
         </header>
       </div>
       <div className="-mt-8">
-        <ProcessRail steps={content.process} content={content} />
+        <ProcessRail
+          steps={content.process}
+          eyebrow={content.ui.home.processEyebrow}
+          title={content.ui.home.processTitle}
+        />
       </div>
-      <CtaSection content={content} />
+      <CtaSection content={content} lang={lang} />
     </SiteShell>
   );
 }

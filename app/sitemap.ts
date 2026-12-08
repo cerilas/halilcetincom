@@ -1,5 +1,12 @@
+import { promises as fs } from "node:fs";
+import path from "node:path";
 import type { MetadataRoute } from "next";
 import { getContent } from "@/lib/content";
+import {
+  getIndexedLocalesForArticle,
+  shouldIndexArticle,
+} from "@/lib/seo";
+import { unstable_cache } from "next/cache";
 import { localizedPath, siteUrl } from "@/lib/utils";
 import { prisma } from "@/lib/db";
 
@@ -7,28 +14,58 @@ export const dynamic = "force-dynamic";
 
 const locales = ["tr", "en", "ar"] as const;
 
-function buildSitemapAlternates(url: string, path: string) {
-  return {
-    languages: {
-      "tr-TR": `${url}${localizedPath("tr", path)}`,
-      "en-US": `${url}${localizedPath("en", path)}`,
-      "ar-SA": `${url}${localizedPath("ar", path)}`,
-      "x-default": `${url}${localizedPath("tr", path)}`,
-    },
-  };
+function buildSitemapAlternates(
+  url: string,
+  routePath: string,
+  indexedLocales: readonly ("tr" | "en" | "ar")[] = locales
+) {
+  if (indexedLocales.length <= 1) return undefined;
+  const languages: Record<string, string> = {};
+  if (indexedLocales.includes("tr")) {
+    languages["tr-TR"] = `${url}${localizedPath("tr", routePath)}`;
+    languages["x-default"] = `${url}${localizedPath("tr", routePath)}`;
+  }
+  if (indexedLocales.includes("en")) {
+    languages["en-US"] = `${url}${localizedPath("en", routePath)}`;
+  }
+  if (indexedLocales.includes("ar")) {
+    languages["ar-SA"] = `${url}${localizedPath("ar", routePath)}`;
+  }
+  return { languages };
 }
+
+async function getContentLastModified(): Promise<Date> {
+  try {
+    const stat = await fs.stat(path.join(process.cwd(), "data", "content.tr.json"));
+    return stat.mtime;
+  } catch {
+    return new Date("2026-12-08T11:00:00.000Z");
+  }
+}
+
+const getCachedSitemapArticles = unstable_cache(
+  async () =>
+    prisma.article.findMany({
+      select: { slug: true, updatedAt: true, coverImage: true, category: true },
+    }),
+  ["halilcetin-sitemap-articles"],
+  { revalidate: 3600, tags: ["articles"] }
+);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = siteUrl();
-  const now = new Date();
+  const contentMtime = await getContentLastModified();
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   const trContent = await getContent("tr");
-  let articles: { slug: string; updatedAt: Date; coverImage: string | null; category: string }[] = [];
+  let articles: {
+    slug: string;
+    updatedAt: Date;
+    coverImage: string | null;
+    category: string;
+  }[] = [];
   try {
-    articles = await prisma.article.findMany({
-      select: { slug: true, updatedAt: true, coverImage: true, category: true },
-    });
+    articles = await getCachedSitemapArticles();
   } catch {
     articles = [];
   }
@@ -42,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       path: "/",
       priority: 1.0,
-      changeFrequency: "daily",
+      changeFrequency: "weekly",
       images: [
         `${url}/sac-ekim-uzmani-halil-cetin-portre.jpg`,
         `${url}/halil-cetin-yeni-upd.jpeg`,
@@ -81,7 +118,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       path: "/bilgi-bankasi",
       priority: 0.9,
-      changeFrequency: "daily",
+      changeFrequency: "weekly",
     },
     {
       path: "/iletisim",
@@ -104,9 +141,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const route of coreRoutes) {
       sitemapEntries.push({
         url: `${url}${localizedPath(locale, route.path)}`,
-        lastModified: now,
+        lastModified: contentMtime,
         changeFrequency: route.changeFrequency,
-        priority: locale === "tr" ? route.priority : Math.max(0.2, Number((route.priority - 0.1).toFixed(2))),
+        priority:
+          locale === "tr"
+            ? route.priority
+            : Math.max(0.2, Number((route.priority - 0.1).toFixed(2))),
         alternates: buildSitemapAlternates(url, route.path),
         ...(route.images ? { images: route.images } : {}),
       });
@@ -116,7 +156,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const tPath = `/tedaviler/${t.slug}`;
       sitemapEntries.push({
         url: `${url}${localizedPath(locale, tPath)}`,
-        lastModified: now,
+        lastModified: contentMtime,
         changeFrequency: "weekly",
         priority: locale === "tr" ? 0.92 : 0.82,
         alternates: buildSitemapAlternates(url, tPath),
@@ -125,20 +165,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     for (const a of articles) {
+      if (!shouldIndexArticle(a.slug, a.category, locale)) continue;
+
       const aPath = `/bilgi-bankasi/${a.slug}`;
+      const indexedLocales = getIndexedLocalesForArticle(a.slug, a.category);
+      const alternates = buildSitemapAlternates(url, aPath, indexedLocales);
       const isRegionalOrPillar =
         a.category === "Bölgesel SEO" ||
         a.category === "Bölgesel Rehber" ||
         a.category === "Maliyet ve Planlama" ||
         a.category === "Tedavi Yöntemleri";
-      const basePriority = isRegionalOrPillar ? 0.88 : 0.76;
+      const basePriority = isRegionalOrPillar ? 0.88 : 0.78;
 
       sitemapEntries.push({
         url: `${url}${localizedPath(locale, aPath)}`,
         lastModified: a.updatedAt,
-        changeFrequency: "weekly",
-        priority: locale === "tr" ? basePriority : Number((basePriority - 0.1).toFixed(2)),
-        alternates: buildSitemapAlternates(url, aPath),
+        changeFrequency: "monthly",
+        priority:
+          locale === "tr"
+            ? basePriority
+            : Number((basePriority - 0.1).toFixed(2)),
+        ...(alternates ? { alternates } : {}),
         ...(a.coverImage
           ? {
               images: [

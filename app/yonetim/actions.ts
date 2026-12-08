@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { updateInquiry, deleteInquiry } from "@/lib/content";
 import { cookies } from "next/headers";
 
@@ -79,7 +79,8 @@ export async function createArticle(data: any, site?: string) {
   }
 
   const article = await prisma.article.create({ data });
-  revalidatePath("/bilgi-bankasi");
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/yonetim/bilgi-bankasi");
   return article;
 }
@@ -103,7 +104,8 @@ export async function updateArticle(id: string, data: any, site?: string) {
     where: { id },
     data,
   });
-  revalidatePath("/bilgi-bankasi");
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/yonetim/bilgi-bankasi");
   return article;
 }
@@ -124,7 +126,8 @@ export async function deleteArticle(id: string, site?: string) {
   }
 
   await prisma.article.delete({ where: { id } });
-  revalidatePath("/bilgi-bankasi");
+  revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/yonetim/bilgi-bankasi");
 }
 
@@ -408,8 +411,9 @@ export async function createReel(data: {
     await syncToElifAyReelsJson();
   }
 
+  revalidateTag("reels", "max");
   revalidatePath("/yonetim/reels");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return created;
 }
 
@@ -449,8 +453,9 @@ export async function updateReel(id: string, data: {
     await syncToElifAyReelsJson();
   }
 
+  revalidateTag("reels", "max");
   revalidatePath("/yonetim/reels");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return updated;
 }
 
@@ -466,8 +471,9 @@ export async function deleteReel(id: string, clinic?: string) {
     await syncToElifAyReelsJson();
   }
 
+  revalidateTag("reels", "max");
   revalidatePath("/yonetim/reels");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }
 
 export async function togglePublishReel(id: string, published: boolean, clinic?: string) {
