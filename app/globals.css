@@ -166,7 +166,7 @@ body {
   );
 }
 
-/* Scoped reduced-motion preferences & compositor-friendly scroll entry */
+/* Scoped reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -180,25 +180,6 @@ body {
   .animate-float,
   .animate-spotlight {
     animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes section-slide-up {
-      entry 0% {
-        transform: translateY(18px);
-      }
-      entry 100% {
-        transform: translateY(0);
-      }
-    }
-
-    .scroll-reveal {
-      animation: section-slide-up auto ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 28%;
-    }
   }
 }
 
@@ -224,6 +205,6 @@ body {
 /* Below-the-fold static section rendering deferral */
 .cv-auto {
   content-visibility: auto;
-  contain-intrinsic-size: auto none auto 42rem;
+  contain-intrinsic-size: auto 640px;
 }
 

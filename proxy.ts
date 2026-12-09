@@ -4,6 +4,9 @@ import type { NextRequest } from "next/server";
 const locales = ["tr", "en", "ar"];
 
 const LEGACY_PATH_REDIRECTS: Record<string, string> = {
+  "/süreç": "/surec",
+  "/s%C3%BCre%C3%A7": "/surec",
+  "/s%c3%bcre%c3%a7": "/surec",
   "/tedaviler/safir-fue-sac-ekimi": "/tedaviler/safir-fue",
   "/tedaviler/fue-hair-transplant": "/tedaviler/fue-sac-ekimi",
   "/tedaviler/dhi-hair-transplant": "/tedaviler/dhi-sac-ekimi",

@@ -16,7 +16,7 @@ export function ScrollReveal({
   ...props
 }: ScrollRevealProps) {
   return (
-    <div className={cn("scroll-reveal", className)} {...props}>
+    <div className={cn(className)} {...props}>
       {children}
     </div>
   );

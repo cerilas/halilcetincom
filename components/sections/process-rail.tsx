@@ -15,7 +15,7 @@ export function ProcessRail({
   const resolvedTitle = title ?? content?.ui.home.processTitle ?? "";
 
   return (
-    <section className="cv-auto mx-auto max-w-6xl px-5 py-24">
+    <section className="mx-auto max-w-6xl px-5 py-24">
       <p className="text-xs tracking-[0.28em] text-gold uppercase">
         {resolvedEyebrow}
       </p>
@@ -26,7 +26,7 @@ export function ProcessRail({
         <div className="absolute top-0 bottom-0 left-[7px] w-px bg-gradient-to-b from-gold via-gold/60 to-line" />
         <ol className="space-y-12 list-none p-0 m-0">
           {steps.map((step) => (
-            <li key={step.id} id={`step-${step.id}`} className="scroll-reveal relative">
+            <li key={step.id} id={`step-${step.id}`} className="relative">
               <span
                 aria-hidden="true"
                 className="absolute top-1.5 -left-8 h-3.5 w-3.5 rounded-full border border-gold bg-background"
